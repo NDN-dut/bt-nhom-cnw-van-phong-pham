@@ -1,0 +1,7 @@
+# Sao chep file nay thanh "db.local.properties" trong cung thu muc neu may ban dung
+# port, ten database, hoac mat khau MySQL khac voi XAMPP mac dinh.
+# File db.local.properties da nam trong .gitignore nen se khong gay xung dot Git.
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/van_phong_pham?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh&useSSL=false&allowPublicKeyRetrieval=true
+db.username=root
+db.password=your_mysql_password
