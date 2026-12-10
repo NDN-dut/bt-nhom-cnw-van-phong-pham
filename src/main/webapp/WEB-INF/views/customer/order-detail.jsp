@@ -24,7 +24,7 @@
     <div class="panel-card" style="padding:0;">
         <div style="padding:18px 20px;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
             <div>
-                <h1 style="margin:0;font-size:20px;font-family:Georgia,serif;">Đơn hàng <c:out value="${order.orderCode}"/></h1>
+                <h1 style="margin:0;font-size:20px;">Đơn hàng <c:out value="${order.orderCode}"/></h1>
                 <div class="text-muted" style="font-size:13px;">
                     Đặt lúc <fmt:formatDate value="${order.createdAt}" pattern="dd/MM/yyyy HH:mm"/>
                 </div>
@@ -72,7 +72,7 @@
     </div>
 
     <aside class="panel-card">
-        <h2 style="margin:0 0 14px;font-size:18px;font-family:Georgia,serif;">Thông tin giao nhận</h2>
+        <h2 style="margin:0 0 14px;font-size:18px;">Thông tin giao nhận</h2>
         <div class="summary-row"><span>Người nhận</span><strong><c:out value="${order.receiverName}"/></strong></div>
         <div class="summary-row"><span>Số điện thoại</span><span><c:out value="${order.receiverPhone}"/></span></div>
         <div class="summary-row" style="flex-direction:column;gap:4px;">

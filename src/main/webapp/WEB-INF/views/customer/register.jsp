@@ -4,7 +4,7 @@
 
 <div class="auth-wrapper auth-wrapper-wide">
     <div class="panel-card" style="padding:28px;">
-        <h1 style="margin:0 0 6px;font-family:Georgia,serif;font-size:24px;">Tạo tài khoản khách hàng</h1>
+        <h1 style="margin:0 0 6px;font-size:24px;">Tạo tài khoản khách hàng</h1>
         <p style="margin:0 0 22px;color:var(--text-secondary);font-size:14px;">
             Đăng ký nhanh để mua sắm văn phòng phẩm và lưu địa chỉ giao hàng tiện lợi.
         </p>

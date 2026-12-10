@@ -17,7 +17,7 @@ USE van_phong_pham;
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
-    password_hash VARCHAR(128) NOT NULL,
+    password VARCHAR(100) NOT NULL,
     full_name VARCHAR(100) NOT NULL,
     email VARCHAR(120) NOT NULL UNIQUE,
     phone VARCHAR(20) DEFAULT '',
@@ -112,10 +112,10 @@ CREATE TABLE order_items (
 --   Khach hang: nguyenvana / 123456
 -- ============================================================================
 
-INSERT INTO users (username, password_hash, full_name, email, phone, address, role, active) VALUES
-('admin', 'a1b2c3d4e5f60718293a4b5c6d7e8f90:281e66a51f43debfd0ee80c0ebb6491a60a8fd701130f5ff0aad726ba2219964', 'Quản Trị Viên', 'admin@vanphongpham.local', '0905123456', '54 Nguyễn Lương Bằng, Liên Chiểu, Đà Nẵng', 'ADMIN', 1),
-('khachhang', '1029384756abcdef0123456789fedcba:5de731703930eb375c246516dfde7fb7ecb8a91474641b31af84885b8e6e5fb8', 'Trần Minh Thư', 'minhthu@gmail.com', '0912345678', '128 Điện Biên Phủ, Thanh Khê, Đà Nẵng', 'CUSTOMER', 1),
-('nguyenvana', 'fedcba9876543210abcdef1234567890:32ce2175eadc751481e5064abd88c71a1fd2bb013c93d35fa2e68c3d0af7df80', 'Nguyễn Văn An', 'nguyenvana@gmail.com', '0987654321', '45 Lê Duẩn, Hải Châu, Đà Nẵng', 'CUSTOMER', 1);
+INSERT INTO users (username, password, full_name, email, phone, address, role, active) VALUES
+('admin', 'admin123', 'Quản Trị Viên', 'admin@vanphongpham.local', '0905123456', '54 Nguyễn Lương Bằng, Liên Chiểu, Đà Nẵng', 'ADMIN', 1),
+('khachhang', '123456', 'Trần Minh Thư', 'minhthu@gmail.com', '0912345678', '128 Điện Biên Phủ, Thanh Khê, Đà Nẵng', 'CUSTOMER', 1),
+('nguyenvana', '123456', 'Nguyễn Văn An', 'nguyenvana@gmail.com', '0987654321', '45 Lê Duẩn, Hải Châu, Đà Nẵng', 'CUSTOMER', 1);
 
 INSERT INTO categories (id, name, slug, description, display_order) VALUES
 (1, 'Bút viết', 'but-viet', 'Bút bi, bút gel, bút máy, bút chì và bút dạ quang chất lượng cao', 1),

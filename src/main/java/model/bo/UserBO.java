@@ -2,7 +2,6 @@ package model.bo;
 
 import model.bean.User;
 import model.dao.UserDAO;
-import util.PasswordUtil;
 import util.ValidationUtil;
 
 import java.sql.SQLException;
@@ -17,7 +16,7 @@ public class UserBO {
             throw new IllegalArgumentException("Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.");
         }
         User user = userDAO.findByUsername(cleanUsername);
-        if (user == null || !PasswordUtil.verifyPassword(plainPassword, user.getPasswordHash())) {
+        if (user == null || !plainPassword.equals(user.getPassword())) {
             throw new IllegalArgumentException("Tên đăng nhập hoặc mật khẩu không chính xác.");
         }
         if (!user.isActive()) {
@@ -61,7 +60,7 @@ public class UserBO {
 
         User user = new User();
         user.setUsername(cleanUsername);
-        user.setPasswordHash(PasswordUtil.hashPassword(password));
+        user.setPassword(password);
         user.setFullName(cleanFullName);
         user.setEmail(cleanEmail);
         user.setPhone(cleanPhone);
@@ -120,10 +119,10 @@ public class UserBO {
         if (user == null) {
             throw new IllegalArgumentException("Không tìm thấy tài khoản.");
         }
-        if (!PasswordUtil.verifyPassword(currentPassword, user.getPasswordHash())) {
+        if (!currentPassword.equals(user.getPassword())) {
             throw new IllegalArgumentException("Mật khẩu hiện tại không chính xác.");
         }
-        userDAO.updatePassword(userId, PasswordUtil.hashPassword(newPassword));
+        userDAO.updatePassword(userId, newPassword);
     }
 
     public User findById(int id) throws SQLException {

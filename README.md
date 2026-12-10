@@ -13,6 +13,7 @@ van-phong-pham/
 ├── pom.xml                          # Quản lý thư viện Maven (biên dịch bytecode Java 8)
 ├── database/
 │   └── schema.sql                   # Khởi tạo CSDL van_phong_pham + dữ liệu mẫu
+├── HUONG_DAN_KIEM_THU.md            # Kịch bản kiểm thử thủ công các nghiệp vụ phức tạp
 ├── scripts/
 │   └── deploy-xampp-tomcat.ps1      # Script build & deploy nhanh vào XAMPP Tomcat (Windows)
 └── src/main/
@@ -23,7 +24,7 @@ van-phong-pham/
     │   │   ├── bean/                # Các lớp đối tượng dữ liệu (User, Category, Product, Order...)
     │   │   ├── bo/                  # Business Object — xử lý nghiệp vụ & kiểm tra hợp lệ
     │   │   └── dao/                 # Data Access Object — toàn bộ câu lệnh SQL + Transaction
-    │   └── util/                    # PasswordUtil (SHA-256 + salt), ValidationUtil, UploadUtil
+    │   └── util/                    # ValidationUtil, UploadUtil
     ├── resources/
     │   ├── db.properties            # Cấu hình mặc định cho XAMPP (localhost:3306, root, rỗng)
     │   └── db.local.properties.example # Mẫu cấu hình riêng cho máy cá nhân (đã .gitignore)
@@ -42,7 +43,7 @@ van-phong-pham/
 - **Trang chủ**: Banner giới thiệu, danh mục nổi bật, sản phẩm nổi bật, hàng mới nhập kho.
 - **Danh sách & tìm kiếm sản phẩm**: Lọc theo danh mục, tìm kiếm theo tên/SKU/thương hiệu, lọc khoảng giá, sắp xếp (mới nhất, giá tăng/giảm, tên A-Z) và phân trang.
 - **Chi tiết sản phẩm**: Xem ảnh, SKU, thương hiệu, tồn kho thực tế, chọn số lượng, thêm vào giỏ hoặc mua ngay, sản phẩm cùng danh mục.
-- **Tài khoản**: Đăng ký, đăng nhập (mật khẩu băm SHA-256 + salt), đăng xuất, cập nhật hồ sơ cá nhân, đổi mật khẩu.
+- **Tài khoản**: Đăng ký, đăng nhập (mật khẩu lưu dạng plain text để thuận tiện kiểm thử bài tập), đăng xuất, cập nhật hồ sơ cá nhân, đổi mật khẩu.
 - **Giỏ hàng & Đặt hàng**: Lưu giỏ hàng trên `HttpSession`, tự đồng bộ giá & tồn kho mới nhất, đặt hàng dùng JDBC Transaction kiểm tra & trừ tồn kho an toàn (hỗ trợ COD và Chuyển khoản).
 - **Lịch sử đơn hàng**: Theo dõi chi tiết & trạng thái đơn; tự hủy đơn khi đang ở trạng thái *Chờ xác nhận* (tự động hoàn lại tồn kho).
 

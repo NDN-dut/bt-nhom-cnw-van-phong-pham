@@ -4,7 +4,7 @@
 
 <div class="auth-wrapper">
     <div class="panel-card" style="padding:28px;">
-        <h1 style="margin:0 0 6px;font-family:Georgia,serif;font-size:24px;">Đăng nhập</h1>
+        <h1 style="margin:0 0 6px;font-size:24px;">Đăng nhập</h1>
         <p style="margin:0 0 22px;color:var(--text-secondary);font-size:14px;">
             Đăng nhập để đặt hàng, theo dõi đơn và quản lý tài khoản của bạn.
         </p>

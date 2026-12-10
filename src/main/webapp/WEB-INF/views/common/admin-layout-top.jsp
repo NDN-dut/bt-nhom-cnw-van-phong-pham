@@ -17,7 +17,7 @@
         <a href="${ctx}/admin/dashboard" class="admin-brand">
             <span class="brand-mark" style="background:#c86d3b;font-size:15px;">VP</span>
             <div>
-                <div style="font-family:Georgia,serif;font-weight:700;font-size:17px;">Quản trị VPP</div>
+                <div style="font-weight:700;font-size:17px;">Quản trị VPP</div>
                 <div style="font-size:11.5px;color:#a7cbc3;">Hệ thống quản trị cửa hàng</div>
             </div>
         </a>
@@ -41,7 +41,7 @@
     <div class="admin-content">
         <header class="admin-topbar">
             <div>
-                <h1 style="margin:0;font-size:20px;font-family:Georgia,serif;">
+                <h1 style="margin:0;font-size:20px;">
                     <c:out value="${pageTitle}"/>
                 </h1>
             </div>

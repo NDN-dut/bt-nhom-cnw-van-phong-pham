@@ -8,7 +8,7 @@ public class User implements Serializable {
 
     private int id;
     private String username;
-    private String passwordHash;
+    private String password;
     private String fullName;
     private String email;
     private String phone;
@@ -36,12 +36,12 @@ public class User implements Serializable {
         this.username = username;
     }
 
-    public String getPasswordHash() {
-        return passwordHash;
+    public String getPassword() {
+        return password;
     }
 
-    public void setPasswordHash(String passwordHash) {
-        this.passwordHash = passwordHash;
+    public void setPassword(String password) {
+        this.password = password;
     }
 
     public String getFullName() {

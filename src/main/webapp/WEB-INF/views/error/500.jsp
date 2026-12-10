@@ -11,7 +11,7 @@
 <body>
 <div class="container" style="padding:80px 20px;">
     <div class="empty-state" style="max-width:580px;margin:0 auto;">
-        <div style="font-size:48px;font-family:Georgia,serif;font-weight:700;color:var(--danger-text);">500</div>
+        <div style="font-size:48px;font-weight:700;color:var(--danger-text);">500</div>
         <h3>Đã xảy ra lỗi khi xử lý yêu cầu</h3>
         <p>Vui lòng kiểm tra kết nối MySQL (XAMPP) hoặc thử lại sau ít phút.</p>
         <c:if test="${not empty pageContext.exception}">

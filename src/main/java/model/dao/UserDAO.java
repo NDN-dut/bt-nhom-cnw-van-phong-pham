@@ -16,7 +16,7 @@ public class UserDAO {
         User u = new User();
         u.setId(rs.getInt("id"));
         u.setUsername(rs.getString("username"));
-        u.setPasswordHash(rs.getString("password_hash"));
+        u.setPassword(rs.getString("password"));
         u.setFullName(rs.getString("full_name"));
         u.setEmail(rs.getString("email"));
         u.setPhone(rs.getString("phone"));
@@ -83,12 +83,12 @@ public class UserDAO {
     }
 
     public int insert(User user) throws SQLException {
-        String sql = "INSERT INTO users (username, password_hash, full_name, email, phone, address, role, active) "
+        String sql = "INSERT INTO users (username, password, full_name, email, phone, address, role, active) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, user.getUsername());
-            ps.setString(2, user.getPasswordHash());
+            ps.setString(2, user.getPassword());
             ps.setString(3, user.getFullName());
             ps.setString(4, user.getEmail());
             ps.setString(5, user.getPhone() == null ? "" : user.getPhone());
@@ -120,11 +120,11 @@ public class UserDAO {
         }
     }
 
-    public boolean updatePassword(int userId, String passwordHash) throws SQLException {
-        String sql = "UPDATE users SET password_hash = ? WHERE id = ?";
+    public boolean updatePassword(int userId, String password) throws SQLException {
+        String sql = "UPDATE users SET password = ? WHERE id = ?";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, passwordHash);
+            ps.setString(1, password);
             ps.setInt(2, userId);
             return ps.executeUpdate() > 0;
         }

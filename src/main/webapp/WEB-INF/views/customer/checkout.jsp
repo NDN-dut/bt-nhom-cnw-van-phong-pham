@@ -64,7 +64,7 @@
         </div>
 
         <aside class="panel-card">
-            <h2 style="margin:0 0 14px;font-size:18px;font-family:Georgia,serif;">Đơn hàng của bạn</h2>
+            <h2 style="margin:0 0 14px;font-size:18px;">Đơn hàng của bạn</h2>
             <c:forEach var="ci" items="${cartItems}">
                 <div class="summary-row" style="align-items:flex-start;gap:12px;">
                     <div>

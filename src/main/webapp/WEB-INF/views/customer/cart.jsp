@@ -95,7 +95,7 @@
             </div>
 
             <aside class="panel-card">
-                <h2 style="margin:0 0 14px;font-size:18px;font-family:Georgia,serif;">Tóm tắt đơn hàng</h2>
+                <h2 style="margin:0 0 14px;font-size:18px;">Tóm tắt đơn hàng</h2>
                 <div class="summary-row">
                     <span>Tổng số lượng</span>
                     <strong>${sessionScope.cartCount} sản phẩm</strong>
