@@ -51,24 +51,6 @@ public class ProductDAO {
         return list;
     }
 
-    public List<Product> findLatest(int limit) throws SQLException {
-        String sql = "SELECT p.*, c.name AS category_name "
-                + "FROM products p JOIN categories c ON p.category_id = c.id "
-                + "WHERE p.active = 1 "
-                + "ORDER BY p.created_at DESC, p.id DESC LIMIT ?";
-        List<Product> list = new ArrayList<Product>();
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, limit);
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    list.add(mapRow(rs));
-                }
-            }
-        }
-        return list;
-    }
-
     public Product findById(int id) throws SQLException {
         String sql = "SELECT p.*, c.name AS category_name "
                 + "FROM products p JOIN categories c ON p.category_id = c.id "

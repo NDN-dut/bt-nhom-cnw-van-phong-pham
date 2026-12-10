@@ -20,7 +20,6 @@ public class HomeServlet extends BaseServlet {
         try {
             loadStorefrontNav(request);
             request.setAttribute("featuredProducts", productBO.getFeatured(8));
-            request.setAttribute("latestProducts", productBO.getLatest(8));
             request.setAttribute("pageTitle", "Trang chủ");
             forward(request, response, "/WEB-INF/views/customer/home.jsp");
         } catch (SQLException e) {

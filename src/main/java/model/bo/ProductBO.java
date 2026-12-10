@@ -15,10 +15,6 @@ public class ProductBO {
         return productDAO.findFeatured(limit);
     }
 
-    public List<Product> getLatest(int limit) throws SQLException {
-        return productDAO.findLatest(limit);
-    }
-
     public Product getById(int id) throws SQLException {
         return productDAO.findById(id);
     }

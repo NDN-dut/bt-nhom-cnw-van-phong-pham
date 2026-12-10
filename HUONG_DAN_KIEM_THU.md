@@ -15,7 +15,7 @@ Hướng dẫn ngắn gọn theo đúng thứ tự thao tác từ đầu đến 
 
 ### Bước 1: Trang chủ & Xem sản phẩm theo danh mục
 - **Thao tác**: Mở `http://localhost:8080/van-phong-pham/` -> bấm thử 1 danh mục trên thanh menu (VD: **Bút viết**).
-- **Kiểm tra**: Hiển thị đầy đủ banner, 6 danh mục, sản phẩm nổi bật, hàng mới, tiếng Việt rõ nét không lỗi dấu.
+- **Kiểm tra**: Hiển thị đầy đủ banner, 6 danh mục, sản phẩm nổi bật, tiếng Việt rõ nét không lỗi dấu.
 - **Chụp ảnh báo cáo**: *Ảnh 1 — Trang chủ*.
 
 ### Bước 2: Tìm kiếm, lọc khoảng giá & sắp xếp

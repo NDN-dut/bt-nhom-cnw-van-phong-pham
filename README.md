@@ -40,7 +40,7 @@ van-phong-pham/
 ## 2. Chức năng chính
 
 ### Khách hàng (`/home`, `/products`, `/cart`, `/checkout`, `/orders`, `/profile`)
-- **Trang chủ**: Banner giới thiệu, danh mục nổi bật, sản phẩm nổi bật, hàng mới nhập kho.
+- **Trang chủ**: Banner giới thiệu, danh mục sản phẩm và sản phẩm nổi bật.
 - **Danh sách & tìm kiếm sản phẩm**: Lọc theo danh mục, tìm kiếm theo tên/SKU/thương hiệu, lọc khoảng giá, sắp xếp (mới nhất, giá tăng/giảm, tên A-Z) và phân trang.
 - **Chi tiết sản phẩm**: Xem ảnh, SKU, thương hiệu, tồn kho thực tế, chọn số lượng, thêm vào giỏ hoặc mua ngay, sản phẩm cùng danh mục.
 - **Tài khoản**: Đăng ký, đăng nhập (mật khẩu lưu dạng plain text để thuận tiện kiểm thử bài tập), đăng xuất, cập nhật hồ sơ cá nhân, đổi mật khẩu.

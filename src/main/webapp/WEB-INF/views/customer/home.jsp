@@ -32,30 +32,15 @@
     </div>
 </section>
 
-<section class="section-block">
+<section class="section-block" style="margin-bottom:0;">
     <div class="section-header">
         <div>
             <h2 class="section-title">Sản phẩm nổi bật</h2>
         </div>
-        <a href="${ctx}/products" class="btn btn-outline btn-sm">Xem thêm &rarr;</a>
+        <a href="${ctx}/products" class="btn btn-outline btn-sm">Xem tất cả &rarr;</a>
     </div>
     <div class="product-grid">
         <c:forEach var="item" items="${featuredProducts}">
-            <c:set var="cardProduct" value="${item}" scope="request"/>
-            <jsp:include page="../common/product-card.jsp"/>
-        </c:forEach>
-    </div>
-</section>
-
-<section class="section-block" style="margin-bottom:0;">
-    <div class="section-header">
-        <div>
-            <h2 class="section-title">Sản phẩm mới</h2>
-        </div>
-        <a href="${ctx}/products?sort=newest" class="btn btn-outline btn-sm">Xem danh sách &rarr;</a>
-    </div>
-    <div class="product-grid">
-        <c:forEach var="item" items="${latestProducts}">
             <c:set var="cardProduct" value="${item}" scope="request"/>
             <jsp:include page="../common/product-card.jsp"/>
         </c:forEach>
