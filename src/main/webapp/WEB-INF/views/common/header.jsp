@@ -19,13 +19,12 @@
                 <span class="brand-mark" style="font-size:15px;">VP</span>
                 <span class="brand-text">
                     <span class="brand-name">Văn Phòng Phẩm</span>
-                    <span class="brand-sub">Website kinh doanh văn phòng phẩm</span>
                 </span>
             </a>
 
             <form action="${ctx}/products" method="get" class="header-search">
                 <input type="text" name="q" value="<c:out value='${keyword}'/>"
-                       placeholder="Tìm bút viết, sổ tay, giấy A4, bìa hồ sơ, Casio...">
+                       placeholder="Tìm kiếm sản phẩm">
                 <button type="submit">Tìm kiếm</button>
             </form>
 

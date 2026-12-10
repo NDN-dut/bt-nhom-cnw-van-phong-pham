@@ -15,7 +15,7 @@
     <c:when test="${empty orders}">
         <div class="empty-state">
             <h3>Bạn chưa có đơn hàng nào</h3>
-            <p>Khám phá các sản phẩm văn phòng phẩm chính hãng và đặt đơn đầu tiên của bạn.</p>
+            <p>Hãy chọn sản phẩm và đặt đơn hàng đầu tiên của bạn.</p>
             <a href="${ctx}/products" class="btn btn-primary">Mua sắm ngay</a>
         </div>
     </c:when>

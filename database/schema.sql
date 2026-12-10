@@ -126,67 +126,67 @@ INSERT INTO categories (id, name, slug, description, display_order) VALUES
 (6, 'Học tập & Thiết bị', 'hoc-tap-thiet-bi', 'Máy tính bỏ túi, thước kẻ, hộp bút, bảng trắng và dụng cụ kỹ thuật', 6);
 
 INSERT INTO products (category_id, sku, name, brand, unit, price, stock, image_url, short_description, description, featured, active) VALUES
-(1, 'BV-TL027', 'Hộp 20 Bút Bi Thiên Long TL-027 Mực Xanh', 'Thiên Long', 'Hộp', 95000, 65, 'assets/images/products/but-bi-thien-long.svg',
+(1, 'BV-TL027', 'Hộp 20 Bút Bi Thiên Long TL-027 Mực Xanh', 'Thiên Long', 'Hộp', 95000, 65, 'assets/images/products/but-bi-thien-long.jpg',
  'Đầu bi 0.5mm viết êm trơn, mực khô nhanh không lem, tiết kiệm cho văn phòng.',
  'Hộp 20 cây bút bi Thiên Long TL-027 chính hãng với đầu bi 0.5mm sản xuất tại Thụy Sĩ. Mực ra đều, sắc nét, phù hợp ghi chép hằng ngày tại văn phòng và trường học. Thiết kế thân nhựa trong suốt dễ quan sát lượng mực.', 1, 1),
 
-(1, 'BV-GEL05', 'Bộ 6 Bút Gel Mực Đen Deli S08 Ngòi 0.5mm', 'Deli', 'Bộ', 48000, 42, 'assets/images/products/but-gel-deli.svg',
+(1, 'BV-GEL05', 'Bộ 6 Bút Gel Mực Đen Deli S08 Ngòi 0.5mm', 'Deli', 'Bộ', 48000, 42, 'assets/images/products/but-gel-deli.jpg',
  'Bút gel mực đậm nét, đệm tay êm ái, chống mỏi khi viết lâu.',
  'Bộ 6 cây bút gel Deli S08 thiết kế tối giản hiện đại, đệm cao su mềm chống trượt. Mực gel khô nhanh, không thấm qua mặt sau giấy, lý tưởng cho ghi chú và ký tài liệu.', 1, 1),
 
-(1, 'BV-HL04', 'Bộ 4 Bút Dạ Quang Pastel Thiên Long HL-09', 'Thiên Long', 'Bộ', 42000, 38, 'assets/images/products/but-da-quang.svg',
+(1, 'BV-HL04', 'Bộ 4 Bút Dạ Quang Pastel Thiên Long HL-09', 'Thiên Long', 'Bộ', 42000, 38, 'assets/images/products/but-da-quang.jpg',
  'Tông màu pastel dịu mắt giúp đánh dấu nội dung nổi bật mà không chói.',
  'Gồm 4 màu pastel nhẹ nhàng (vàng kem, xanh mint, hồng phấn, tím lavender). Đầu bút vát 2 kích cỡ nét 1mm - 4mm, mực an toàn không mùi, không làm nhòe mực in.', 0, 1),
 
-(1, 'BV-MAY01', 'Bút Máy Luyện Chữ Cao Cấp Hồng Hà Nét Thanh Đậm', 'Hồng Hà', 'Cây', 115000, 8, 'assets/images/products/but-may-cao-cap.svg',
+(1, 'BV-MAY01', 'Bút Máy Luyện Chữ Cao Cấp Hồng Hà Nét Thanh Đậm', 'Hồng Hà', 'Cây', 115000, 8, 'assets/images/products/but-may-cao-cap.jpg',
  'Thân kim loại sơn tĩnh điện sang trọng, ngòi thép không gỉ viết thanh đậm mượt.',
  'Bút máy Hồng Hà thiết kế thanh lịch kèm ống bơm mực tiện dụng, cho nét chữ thanh đậm rõ ràng. Thích hợp làm quà tặng, ký kết hoặc luyện chữ đẹp.', 0, 1),
 
-(2, 'ST-DA01', 'Sổ Tay Bìa Da Cao Cấp A5 200 Trang Khâu Chỉ', 'Klong', 'Cuốn', 135000, 30, 'assets/images/products/so-tay-bia-da.svg',
+(2, 'ST-DA01', 'Sổ Tay Bìa Da Cao Cấp A5 200 Trang Khâu Chỉ', 'Klong', 'Cuốn', 135000, 30, 'assets/images/products/so-tay-bia-da.jpg',
  'Giấy kem 100gsm chống lóa, bìa da PU mềm có dây đánh dấu trang.',
  'Sổ tay A5 200 trang giấy định lượng 100gsm dày dặn, không lem mực bút gel hay bút máy. Bìa da PU vân mịn sang trọng, có dây cài gọn gàng phù hợp họp hành và lập kế hoạch.', 1, 1),
 
-(2, 'ST-VO05', 'Lốc 5 Cuốn Vở Kẻ Ngang Campus 120 Trang', 'Campus', 'Lốc', 68000, 85, 'assets/images/products/vo-ke-ngang-campus.svg',
+(2, 'ST-VO05', 'Lốc 5 Cuốn Vở Kẻ Ngang Campus 120 Trang', 'Campus', 'Lốc', 68000, 85, 'assets/images/products/vo-ke-ngang-campus.jpg',
  'Giấy trắng tự nhiên 70gsm, gáy dán keo bền chắc dễ mở phẳng 180 độ.',
  'Lốc 5 cuốn vở kẻ ngang Campus kích thước B5, mỗi cuốn 120 trang. Đường kẻ chấm thông minh hỗ trợ trình bày bảng biểu và sơ đồ học tập gọn gàng.', 1, 1),
 
-(2, 'ST-NOTE', 'Tập Giấy Ghi Chú Sticky Note 5 Màu 400 Tờ', 'Pronoti', 'Xấp', 32000, 110, 'assets/images/products/giay-note-mau.svg',
+(2, 'ST-NOTE', 'Tập Giấy Ghi Chú Sticky Note 5 Màu 400 Tờ', 'Pronoti', 'Xấp', 32000, 110, 'assets/images/products/giay-note-mau.jpg',
  'Keo dính chắc nhưng bóc ra không để lại vết, 5 màu phân loại công việc.',
  'Kích thước 76x76mm tiêu chuẩn, gồm 5 màu nổi bật giúp phân chia đầu việc nhanh chóng. Phù hợp dán màn hình, bảng kế hoạch, sách vở và hồ sơ.', 0, 1),
 
-(3, 'GI-DA80', 'Ram Giấy In A4 Double A 80gsm (500 Tờ)', 'Double A', 'Ram', 89000, 120, 'assets/images/products/giay-in-a4.svg',
+(3, 'GI-DA80', 'Ram Giấy In A4 Double A 80gsm (500 Tờ)', 'Double A', 'Ram', 89000, 120, 'assets/images/products/giay-in-a4.jpg',
  'Độ trắng sáng cao, bề mặt siêu mịn giúp chống kẹt giấy máy in hai mặt.',
  'Giấy photo A4 Double A định lượng 80gsm (500 tờ/ram) được ưa chuộng hàng đầu tại các doanh nghiệp. In hai mặt sắc nét, không bụi giấy, bảo vệ tuổi thọ trống máy in.', 1, 1),
 
-(3, 'GI-PO70', 'Ram Giấy Photo A4 PaperOne 70gsm (500 Tờ)', 'PaperOne', 'Ram', 76000, 95, 'assets/images/products/giay-photo-a4.svg',
+(3, 'GI-PO70', 'Ram Giấy Photo A4 PaperOne 70gsm (500 Tờ)', 'PaperOne', 'Ram', 76000, 95, 'assets/images/products/giay-photo-a4.jpg',
  'Công nghệ ProDigi HD cho bản in màu và văn bản rõ nét, tiết kiệm chi phí.',
  'Giấy A4 PaperOne 70gsm đạt chứng nhận bảo vệ rừng bền vững PEFC. Thích hợp in ấn tài liệu nội bộ, giáo trình và bài tập số lượng lớn.', 0, 1),
 
-(4, 'LT-BC07', 'Bìa Còng Bật KingJim A4 Gáy 7cm Bọc Simili', 'KingJim', 'Cái', 62000, 48, 'assets/images/products/bia-cong-a4.svg',
+(4, 'LT-BC07', 'Bìa Còng Bật KingJim A4 Gáy 7cm Bọc Simili', 'KingJim', 'Cái', 62000, 48, 'assets/images/products/bia-cong-a4.jpg',
  'Khóa còng thép mạ niken chịu lực, sức chứa lên đến 500 tờ A4.',
  'Bìa còng bật khổ A4 gáy 7cm có nhãn gáy tháo rời dễ phân loại chứng từ theo tháng/quý. Bọc simili bền đẹp chống ẩm nhẹ, lỗ xỏ ngón kim loại thuận tiện rút trên kệ.', 1, 1),
 
-(4, 'LT-BL60', 'Bìa Lá Clear Book Plus 60 Lá Khổ A4', 'Plus', 'Cuốn', 58000, 34, 'assets/images/products/bia-la-clearbook.svg',
+(4, 'LT-BL60', 'Bìa Lá Clear Book Plus 60 Lá Khổ A4', 'Plus', 'Cuốn', 58000, 34, 'assets/images/products/bia-la-clearbook.jpg',
  '60 túi lá PP trong suốt chống dính mực, lưu trữ hồ sơ gọn đẹp.',
  'Bìa trình bày 60 lá Plus làm từ nhựa PP dẻo bền, không ố vàng. Lý tưởng để lưu giữ hợp đồng, bản thiết kế, hồ sơ năng lực và tài liệu học tập.', 0, 1),
 
-(5, 'DC-BK10', 'Bộ Bấm Kim Số 10 Deli E0222 Kèm 1000 Kim', 'Deli', 'Bộ', 45000, 52, 'assets/images/products/bam-kim-deli.svg',
+(5, 'DC-BK10', 'Bộ Bấm Kim Số 10 Deli E0222 Kèm 1000 Kim', 'Deli', 'Bộ', 45000, 52, 'assets/images/products/bam-kim-deli.jpg',
  'Thân thép bền bỉ, trợ lực bấm nhẹ tay, dập tối đa 15 tờ giấy A4.',
  'Bộ sản phẩm gồm 1 máy bấm kim số 10 kèm 1 hộp 1000 kim bấm tiêu chuẩn. Có thanh gỡ kim tích hợp ở đuôi máy, thiết kế nhỏ gọn vừa lòng bàn tay.', 1, 1),
 
-(5, 'DC-KEO', 'Kéo Văn Phòng Thép Không Gỉ Deli 18cm', 'Deli', 'Cây', 36000, 60, 'assets/images/products/keo-van-phong.svg',
+(5, 'DC-KEO', 'Kéo Văn Phòng Thép Không Gỉ Deli 18cm', 'Deli', 'Cây', 36000, 60, 'assets/images/products/keo-van-phong.jpg',
  'Lưỡi thép sắc bén chống gỉ sét, tay cầm bọc nhựa mềm êm tay.',
  'Kéo văn phòng chiều dài 18cm cắt mượt giấy, bìa mỏng và băng keo. Tay cầm công thái học phù hợp cho cả tay trái và tay phải.', 0, 1),
 
-(5, 'DC-KEP', 'Hộp Kẹp Bướm Đen 32mm (12 Cái) & Kẹp Giấy', 'Thiên Long', 'Hộp', 28000, 7, 'assets/images/products/kep-buom-van-phong.svg',
+(5, 'DC-KEP', 'Hộp Kẹp Bướm Đen 32mm (12 Cái) & Kẹp Giấy', 'Thiên Long', 'Hộp', 28000, 7, 'assets/images/products/kep-buom-van-phong.jpg',
  'Thép đàn hồi sơn tĩnh điện chống gỉ, kẹp chắc tập tài liệu dày.',
  'Hộp 12 kẹp bướm cỡ trung 32mm giữ chặt tới 120 tờ giấy A4 mà không làm rách mép giấy. Phù hợp phân loại hồ sơ bàn làm việc.', 0, 1),
 
-(6, 'HT-FX580', 'Máy Tính Khoa Học Casio FX-580VN X Chính Hãng', 'Casio', 'Chiếc', 680000, 18, 'assets/images/products/may-tinh-casio.svg',
+(6, 'HT-FX580', 'Máy Tính Khoa Học Casio FX-580VN X Chính Hãng', 'Casio', 'Chiếc', 680000, 18, 'assets/images/products/may-tinh-casio.jpg',
  '521 tính năng, màn hình LCD độ phân giải cao, hỗ trợ tiếng Việt, được phép mang vào phòng thi.',
  'Casio FX-580VN X tốc độ xử lý nhanh gấp 4 lần thế hệ cũ, giải phương trình bậc 4, ma trận 4x4, thống kê và bảng tính chuyên sâu. Bảo hành chính hãng kèm nắp trượt bảo vệ.', 1, 1),
 
-(6, 'HT-HB01', 'Hộp Bút Vải Canvas Đa Ngăn Phong Cách Tối Giản', 'Deli', 'Cái', 75000, 26, 'assets/images/products/hop-but-canvas.svg',
+(6, 'HT-HB01', 'Hộp Bút Vải Canvas Đa Ngăn Phong Cách Tối Giản', 'Deli', 'Cái', 75000, 26, 'assets/images/products/hop-but-canvas.jpg',
  'Chất vải canvas chống thấm nhẹ, 3 ngăn rộng đựng được 30+ cây bút và máy tính.',
  'Hộp bút vải canvas khóa kéo mượt, đường may chắc chắn. Thiết kế ngăn lưới bên trong giúp sắp xếp gọn bút, tẩy, thước kẻ và USB.', 0, 1);
 

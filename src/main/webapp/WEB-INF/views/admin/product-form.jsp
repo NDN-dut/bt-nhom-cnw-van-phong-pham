@@ -106,10 +106,10 @@
             </div>
 
             <div class="form-group">
-                <label class="form-label" for="imageUrl">Hoặc đường dẫn ảnh có sẵn</label>
+                <label class="form-label" for="imageUrl">Hoặc dán URL ảnh trên mạng / đường dẫn nội bộ</label>
                 <input type="text" id="imageUrl" name="imageUrl" class="form-control"
                        value="<c:out value='${product.imageUrl}'/>"
-                       placeholder="assets/images/products/default-stationery.svg">
+                       placeholder="https://... hoặc assets/images/products/but-bi-thien-long.jpg">
             </div>
 
             <div class="form-group" style="padding-top:8px;border-top:1px solid var(--border-color);">

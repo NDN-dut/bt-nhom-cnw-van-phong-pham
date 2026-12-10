@@ -9,12 +9,11 @@
             <div>
                 <h3 class="footer-title">Website Kinh Doanh Văn Phòng Phẩm</h3>
                 <p style="margin:0 0 10px;font-size:14px;color:#b8c4d0;">
-                    Chuyên cung cấp văn phòng phẩm chính hãng cho trường học, sinh viên và doanh nghiệp:
-                    bút viết, sổ tay, giấy in, hồ sơ lưu trữ và thiết bị bàn làm việc.
+                    Đồ án môn Công nghệ Web (JSP / Servlet MVC &amp; MySQL).
                 </p>
                 <p style="margin:0;font-size:13.5px;color:#93a1af;">
                     Địa chỉ: 54 Nguyễn Lương Bằng, Liên Chiểu, Đà Nẵng<br>
-                    Hotline: 0905 123 456 &middot; Email: lienhe@vanphongpham.local
+                    Điện thoại: 0905 123 456 &middot; Email: lienhe@vanphongpham.local
                 </p>
             </div>
             <div>

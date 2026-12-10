@@ -32,7 +32,7 @@ van-phong-pham/
         ├── WEB-INF/
         │   ├── web.xml
         │   └── views/               # Toàn bộ trang JSP (common, customer, admin, error)
-        └── assets/                  # CSS, JS và bộ ảnh sản phẩm SVG chạy 100% offline
+        └── assets/                  # CSS, JS và bộ ảnh sản phẩm thật (JPG, dung lượng nhẹ)
 ```
 
 ---

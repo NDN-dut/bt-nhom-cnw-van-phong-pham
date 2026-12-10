@@ -23,8 +23,9 @@
         input.value = next;
     });
 
-    // Xem truoc anh khi Admin chon file upload
+    // Xem truoc anh khi Admin chon file upload hoac dan URL
     var imageFileInput = document.getElementById("imageFileInput");
+    var imageUrlInput = document.getElementById("imageUrl");
     var imagePreview = document.getElementById("productImagePreview");
     if (imageFileInput && imagePreview) {
         imageFileInput.addEventListener("change", function () {
@@ -34,6 +35,14 @@
                     imagePreview.src = ev.target.result;
                 };
                 reader.readAsDataURL(this.files[0]);
+            }
+        });
+    }
+    if (imageUrlInput && imagePreview) {
+        imageUrlInput.addEventListener("input", function () {
+            var val = this.value.trim();
+            if (val.indexOf("http://") === 0 || val.indexOf("https://") === 0) {
+                imagePreview.src = val;
             }
         });
     }
