@@ -71,18 +71,15 @@
             </div>
         </c:if>
 
-        <c:if test="${order.status ne 'COMPLETED' and order.status ne 'CANCELLED'}">
+        <c:if test="${order.status eq 'PENDING'}">
             <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-color);">
-                <h3 style="margin:0 0 10px;font-size:15px;">Cập nhật trạng thái đơn hàng</h3>
+                <h3 style="margin:0 0 10px;font-size:15px;">Duyệt / Hủy đơn hàng</h3>
                 <form action="${ctx}/admin/orders" method="post">
                     <input type="hidden" name="orderId" value="${order.id}">
                     <input type="hidden" name="returnTo" value="detail">
                     <div class="form-group">
                         <select name="status" class="form-control">
-                            <option value="PENDING" ${order.status eq 'PENDING' ? 'selected' : ''}>Chờ xác nhận</option>
-                            <option value="CONFIRMED" ${order.status eq 'CONFIRMED' ? 'selected' : ''}>Đã xác nhận</option>
-                            <option value="SHIPPING" ${order.status eq 'SHIPPING' ? 'selected' : ''}>Đang giao hàng</option>
-                            <option value="COMPLETED" ${order.status eq 'COMPLETED' ? 'selected' : ''}>Hoàn thành</option>
+                            <option value="COMPLETED">Hoàn thành đơn hàng</option>
                             <option value="CANCELLED">Hủy đơn (hoàn tồn kho)</option>
                         </select>
                     </div>

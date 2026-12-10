@@ -91,14 +91,10 @@ public class AdminProductServlet extends BaseServlet {
         if ("delete".equals(action)) {
             int id = ValidationUtil.parseInt(request.getParameter("id"), 0);
             try {
-                String result = productBO.deleteOrDeactivate(id);
-                if ("DELETED".equals(result)) {
-                    setFlashSuccess(request, "Đã xóa sản phẩm khỏi hệ thống.");
-                } else if ("DEACTIVATED".equals(result)) {
-                    setFlashSuccess(request, "Sản phẩm đã có trong đơn hàng nên đã được chuyển sang trạng thái Ẩn (Ngừng bán).");
-                } else {
-                    setFlashError(request, "Không tìm thấy sản phẩm cần xóa.");
-                }
+                productBO.delete(id);
+                setFlashSuccess(request, "Đã xóa sản phẩm khỏi hệ thống.");
+            } catch (IllegalArgumentException e) {
+                setFlashError(request, e.getMessage());
             } catch (SQLException e) {
                 throw new ServletException("Lỗi xóa sản phẩm", e);
             }

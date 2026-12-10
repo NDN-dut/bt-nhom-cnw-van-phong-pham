@@ -44,14 +44,14 @@ van-phong-pham/
 - **Danh sách & tìm kiếm sản phẩm**: Lọc theo danh mục, tìm kiếm theo tên/SKU/thương hiệu, lọc khoảng giá, sắp xếp (mới nhất, giá tăng/giảm, tên A-Z) và phân trang.
 - **Chi tiết sản phẩm**: Xem ảnh, SKU, thương hiệu, tồn kho thực tế, chọn số lượng, thêm vào giỏ hoặc mua ngay, sản phẩm cùng danh mục.
 - **Tài khoản**: Đăng ký, đăng nhập (mật khẩu lưu dạng plain text để thuận tiện kiểm thử bài tập), đăng xuất, cập nhật hồ sơ cá nhân, đổi mật khẩu.
-- **Giỏ hàng & Đặt hàng**: Lưu giỏ hàng trên `HttpSession`, tự đồng bộ giá & tồn kho mới nhất, đặt hàng dùng JDBC Transaction kiểm tra & trừ tồn kho an toàn (hỗ trợ COD và Chuyển khoản).
-- **Lịch sử đơn hàng**: Theo dõi chi tiết & trạng thái đơn; tự hủy đơn khi đang ở trạng thái *Chờ xác nhận* (tự động hoàn lại tồn kho).
+- **Giỏ hàng & Đặt hàng**: Lưu giỏ hàng trên `HttpSession`, kiểm tra tồn kho khi thêm/đặt hàng, lưu đơn hàng & trừ tồn kho (hỗ trợ COD và Chuyển khoản).
+- **Lịch sử đơn hàng**: Theo dõi chi tiết & trạng thái đơn (`Chờ xác nhận` / `Hoàn thành` / `Đã hủy`); tự hủy đơn khi đang *Chờ xác nhận* (hoàn lại tồn kho).
 
 ### Quản trị viên (`/admin/*` — bảo vệ bằng `AdminAuthFilter`)
 - **Dashboard (`/admin/dashboard`)**: Doanh thu đơn hoàn thành, tổng đơn & đơn chờ xử lý, tổng sản phẩm, cảnh báo sản phẩm sắp hết hàng, đơn hàng mới nhất.
 - **Quản lý danh mục (`/admin/categories`)**: Thêm, sửa, xóa danh mục (chặn xóa nếu còn sản phẩm thuộc danh mục).
-- **Quản lý sản phẩm (`/admin/products`)**: Tìm kiếm, lọc, phân trang, thêm/sửa/xóa hoặc ẩn sản phẩm, hỗ trợ **upload ảnh sản phẩm** trực tiếp (`@MultipartConfig`, lưu bền vững ngoài thư mục WAR).
-- **Quản lý đơn hàng (`/admin/orders`)**: Lọc theo trạng thái, tìm kiếm, xem chi tiết, cập nhật trạng thái (tự hoàn tồn kho khi hủy đơn).
+- **Quản lý sản phẩm (`/admin/products`)**: Tìm kiếm, lọc, phân trang, thêm/sửa/xóa sản phẩm (chặn xóa nếu sản phẩm đã có trong đơn hàng), hỗ trợ **upload ảnh sản phẩm** trực tiếp (`@MultipartConfig`).
+- **Quản lý đơn hàng (`/admin/orders`)**: Lọc theo 3 trạng thái (`Chờ xác nhận`, `Hoàn thành`, `Đã hủy`), tìm kiếm, xem chi tiết, duyệt hoàn thành hoặc hủy đơn (tự hoàn tồn kho).
 - **Quản lý tài khoản (`/admin/users`)**: Tìm kiếm, đổi vai trò (`CUSTOMER`/`ADMIN`), khóa/mở khóa tài khoản (chặn tự khóa chính mình).
 
 ---

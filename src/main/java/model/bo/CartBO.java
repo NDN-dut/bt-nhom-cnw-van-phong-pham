@@ -6,8 +6,6 @@ import model.dao.ProductDAO;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -60,24 +58,6 @@ public class CartBO {
         if (cart != null) {
             cart.remove(Integer.valueOf(productId));
         }
-    }
-
-    public void refreshCart(Map<Integer, CartItem> cart) throws SQLException {
-        if (cart == null || cart.isEmpty()) {
-            return;
-        }
-        Map<Integer, CartItem> updated = new LinkedHashMap<Integer, CartItem>();
-        Iterator<Map.Entry<Integer, CartItem>> it = cart.entrySet().iterator();
-        while (it.hasNext()) {
-            Map.Entry<Integer, CartItem> entry = it.next();
-            Product latest = productDAO.findById(entry.getKey().intValue());
-            if (latest != null && latest.isActive() && latest.getStock() > 0) {
-                int safeQty = Math.min(entry.getValue().getQuantity(), latest.getStock());
-                updated.put(entry.getKey(), new CartItem(latest, safeQty));
-            }
-        }
-        cart.clear();
-        cart.putAll(updated);
     }
 
     public int getTotalQuantity(Map<Integer, CartItem> cart) {

@@ -16,7 +16,7 @@ import java.util.Set;
 
 public class OrderBO {
     private static final Set<String> VALID_STATUSES = new HashSet<String>(
-            Arrays.asList("PENDING", "CONFIRMED", "SHIPPING", "COMPLETED", "CANCELLED")
+            Arrays.asList("PENDING", "COMPLETED", "CANCELLED")
     );
     private static final int LOW_STOCK_THRESHOLD = 10;
 

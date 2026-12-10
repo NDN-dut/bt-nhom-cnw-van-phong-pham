@@ -34,7 +34,6 @@ public class CheckoutServlet extends BaseServlet {
         try {
             HttpSession session = request.getSession(true);
             Map<Integer, CartItem> cart = getOrCreateCart(session);
-            cartBO.refreshCart(cart);
             syncCartCount(session);
 
             if (cart.isEmpty()) {
@@ -85,7 +84,6 @@ public class CheckoutServlet extends BaseServlet {
             response.sendRedirect(request.getContextPath() + "/orders?id=" + createdOrder.getId() + "&justOrdered=1");
         } catch (IllegalArgumentException | IllegalStateException e) {
             try {
-                cartBO.refreshCart(cart);
                 syncCartCount(session);
                 loadStorefrontNav(request);
             } catch (SQLException ignored) {

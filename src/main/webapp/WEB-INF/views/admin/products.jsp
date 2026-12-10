@@ -87,7 +87,7 @@
                     <td class="text-right" style="white-space:nowrap;">
                         <a href="${ctx}/admin/products?action=edit&amp;id=${p.id}" class="btn btn-outline btn-sm">Sửa</a>
                         <form action="${ctx}/admin/products" method="post" style="display:inline;"
-                              data-confirm="Xác nhận xóa sản phẩm này? (Nếu sản phẩm đã có trong đơn hàng, hệ thống sẽ tự động ẩn thay vì xóa.)">
+                              data-confirm="Bạn chắc chắn muốn xóa sản phẩm này?">
                             <input type="hidden" name="action" value="delete">
                             <input type="hidden" name="id" value="${p.id}">
                             <button type="submit" class="btn btn-sm" style="color:var(--danger-text);background:transparent;">Xóa</button>

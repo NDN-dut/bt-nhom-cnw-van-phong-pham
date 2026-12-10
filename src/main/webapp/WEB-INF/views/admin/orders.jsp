@@ -6,8 +6,6 @@
 <div class="status-pills">
     <a href="${ctx}/admin/orders" class="${empty statusFilter ? 'active' : ''}">Tất cả</a>
     <a href="${ctx}/admin/orders?status=PENDING" class="${statusFilter eq 'PENDING' ? 'active' : ''}">Chờ xác nhận</a>
-    <a href="${ctx}/admin/orders?status=CONFIRMED" class="${statusFilter eq 'CONFIRMED' ? 'active' : ''}">Đã xác nhận</a>
-    <a href="${ctx}/admin/orders?status=SHIPPING" class="${statusFilter eq 'SHIPPING' ? 'active' : ''}">Đang giao</a>
     <a href="${ctx}/admin/orders?status=COMPLETED" class="${statusFilter eq 'COMPLETED' ? 'active' : ''}">Hoàn thành</a>
     <a href="${ctx}/admin/orders?status=CANCELLED" class="${statusFilter eq 'CANCELLED' ? 'active' : ''}">Đã hủy</a>
 </div>
@@ -57,14 +55,11 @@
                     <td><span class="badge ${o.statusBadgeClass}"><c:out value="${o.statusLabel}"/></span></td>
                     <td class="text-right" style="white-space:nowrap;">
                         <c:choose>
-                            <c:when test="${o.status ne 'COMPLETED' and o.status ne 'CANCELLED'}">
+                            <c:when test="${o.status eq 'PENDING'}">
                                 <form action="${ctx}/admin/orders" method="post" class="inline-form">
                                     <input type="hidden" name="orderId" value="${o.id}">
                                     <select name="status" class="form-control" style="width:auto;padding:5px 8px;font-size:13px;">
-                                        <option value="PENDING" ${o.status eq 'PENDING' ? 'selected' : ''}>Chờ xác nhận</option>
-                                        <option value="CONFIRMED" ${o.status eq 'CONFIRMED' ? 'selected' : ''}>Đã xác nhận</option>
-                                        <option value="SHIPPING" ${o.status eq 'SHIPPING' ? 'selected' : ''}>Đang giao</option>
-                                        <option value="COMPLETED" ${o.status eq 'COMPLETED' ? 'selected' : ''}>Hoàn thành</option>
+                                        <option value="COMPLETED">Hoàn thành</option>
                                         <option value="CANCELLED">Hủy đơn</option>
                                     </select>
                                     <button type="submit" class="btn btn-primary btn-sm">Lưu</button>

@@ -92,7 +92,13 @@ public class ProductBO {
         }
     }
 
-    public String deleteOrDeactivate(int id) throws SQLException {
-        return productDAO.deleteOrDeactivate(id);
+    public void delete(int id) throws SQLException {
+        if (productDAO.countOrderItemsByProduct(id) > 0) {
+            throw new IllegalArgumentException(
+                    "Không thể xóa sản phẩm này vì đã có trong đơn hàng. Bạn có thể tắt 'Đang mở bán' ở mục Sửa.");
+        }
+        if (!productDAO.delete(id)) {
+            throw new IllegalArgumentException("Không tìm thấy sản phẩm cần xóa.");
+        }
     }
 }

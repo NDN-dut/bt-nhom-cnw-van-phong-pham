@@ -77,7 +77,7 @@ CREATE TABLE orders (
     payment_method ENUM('COD', 'BANK_TRANSFER') NOT NULL DEFAULT 'COD',
     note VARCHAR(500) DEFAULT '',
     total_amount DECIMAL(14, 0) NOT NULL,
-    status ENUM('PENDING', 'CONFIRMED', 'SHIPPING', 'COMPLETED', 'CANCELLED') NOT NULL DEFAULT 'PENDING',
+    status ENUM('PENDING', 'COMPLETED', 'CANCELLED') NOT NULL DEFAULT 'PENDING',
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT fk_orders_user FOREIGN KEY (user_id)
@@ -195,7 +195,7 @@ INSERT INTO products (category_id, sku, name, brand, unit, price, stock, image_u
 -- ============================================================================
 INSERT INTO orders (id, order_code, user_id, receiver_name, receiver_phone, shipping_address, payment_method, note, total_amount, status, created_at) VALUES
 (1, 'VPP20261205-001', 2, 'Trần Minh Thư', '0912345678', '128 Điện Biên Phủ, Thanh Khê, Đà Nẵng', 'COD', 'Giao giờ hành chính giúp mình nhé', 319000, 'COMPLETED', DATE_SUB(NOW(), INTERVAL 5 DAY)),
-(2, 'VPP20261208-002', 3, 'Nguyễn Văn An', '0987654321', '45 Lê Duẩn, Hải Châu, Đà Nẵng', 'BANK_TRANSFER', 'Xuất hóa đơn bán lẻ kèm gói hàng', 775000, 'SHIPPING', DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(2, 'VPP20261208-002', 3, 'Nguyễn Văn An', '0987654321', '45 Lê Duẩn, Hải Châu, Đà Nẵng', 'BANK_TRANSFER', 'Xuất hóa đơn bán lẻ kèm gói hàng', 775000, 'PENDING', DATE_SUB(NOW(), INTERVAL 2 DAY)),
 (3, 'VPP20261210-003', 2, 'Trần Minh Thư', '0912345678', '128 Điện Biên Phủ, Thanh Khê, Đà Nẵng', 'COD', 'Gọi điện trước khi giao 15 phút', 213000, 'PENDING', DATE_SUB(NOW(), INTERVAL 3 HOUR));
 
 INSERT INTO order_items (order_id, product_id, product_name, unit_price, quantity, line_total) VALUES

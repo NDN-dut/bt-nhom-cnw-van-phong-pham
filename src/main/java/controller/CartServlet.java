@@ -22,7 +22,6 @@ public class CartServlet extends BaseServlet {
         try {
             HttpSession session = request.getSession(true);
             Map<Integer, CartItem> cart = getOrCreateCart(session);
-            cartBO.refreshCart(cart);
             loadStorefrontNav(request);
 
             request.setAttribute("cartItems", cartBO.toList(cart));

@@ -49,123 +49,106 @@ public class OrderDAO {
         return item;
     }
 
+    /**
+     * Tao don hang don gian: kiem tra ton kho -> luu don hang -> luu chi tiet -> tru ton kho.
+     */
     public Order createOrder(Order order, List<CartItem> cartItems) throws SQLException {
-        String selectProductSql = "SELECT id, name, price, stock, active FROM products WHERE id = ? FOR UPDATE";
-        String deductStockSql = "UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ? AND active = 1";
+        String checkStockSql = "SELECT name, price, stock, active FROM products WHERE id = ?";
         String insertOrderSql = "INSERT INTO orders (order_code, user_id, receiver_name, receiver_phone, "
                 + "shipping_address, payment_method, note, total_amount, status) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')";
         String insertItemSql = "INSERT INTO order_items (order_id, product_id, product_name, unit_price, quantity, line_total) "
                 + "VALUES (?, ?, ?, ?, ?, ?)";
+        String deductStockSql = "UPDATE products SET stock = stock - ? WHERE id = ?";
 
         Connection conn = null;
         try {
             conn = DBConnection.getConnection();
             conn.setAutoCommit(false);
 
-            List<OrderItem> verifiedItems = new ArrayList<OrderItem>();
+            List<OrderItem> items = new ArrayList<OrderItem>();
             long totalAmount = 0L;
 
+            // Buoc 1: Kiem tra ton kho va tinh tong tien
             for (int i = 0; i < cartItems.size(); i++) {
                 CartItem ci = cartItems.get(i);
                 int productId = ci.getProduct().getId();
                 int qty = ci.getQuantity();
-                if (qty <= 0) {
-                    throw new IllegalStateException("Số lượng sản phẩm không hợp lệ.");
-                }
 
-                String dbName;
-                long dbPrice;
-                int dbStock;
-                boolean dbActive;
-                try (PreparedStatement ps = conn.prepareStatement(selectProductSql)) {
+                try (PreparedStatement ps = conn.prepareStatement(checkStockSql)) {
                     ps.setInt(1, productId);
                     try (ResultSet rs = ps.executeQuery()) {
-                        if (!rs.next()) {
-                            throw new IllegalStateException("Sản phẩm không tồn tại trong hệ thống.");
+                        if (!rs.next() || !rs.getBoolean("active")) {
+                            throw new IllegalStateException("Sản phẩm không tồn tại hoặc đã ngừng bán.");
                         }
-                        dbName = rs.getString("name");
-                        dbPrice = rs.getLong("price");
-                        dbStock = rs.getInt("stock");
-                        dbActive = rs.getBoolean("active");
+                        String name = rs.getString("name");
+                        long price = rs.getLong("price");
+                        int stock = rs.getInt("stock");
+                        if (stock < qty) {
+                            throw new IllegalStateException("Sản phẩm \"" + name + "\" chỉ còn " + stock + " trong kho.");
+                        }
+                        long lineTotal = price * (long) qty;
+                        totalAmount += lineTotal;
+
+                        OrderItem oi = new OrderItem();
+                        oi.setProductId(productId);
+                        oi.setProductName(name);
+                        oi.setUnitPrice(price);
+                        oi.setQuantity(qty);
+                        oi.setLineTotal(lineTotal);
+                        items.add(oi);
                     }
                 }
-
-                if (!dbActive) {
-                    throw new IllegalStateException("Sản phẩm \"" + dbName + "\" hiện đã ngừng kinh doanh.");
-                }
-                if (dbStock < qty) {
-                    throw new IllegalStateException("Sản phẩm \"" + dbName + "\" chỉ còn " + dbStock + " sản phẩm trong kho.");
-                }
-
-                try (PreparedStatement deductPs = conn.prepareStatement(deductStockSql)) {
-                    deductPs.setInt(1, qty);
-                    deductPs.setInt(2, productId);
-                    deductPs.setInt(3, qty);
-                    if (deductPs.executeUpdate() == 0) {
-                        throw new IllegalStateException("Không thể giữ tồn kho cho sản phẩm \"" + dbName + "\".");
-                    }
-                }
-
-                long lineTotal = dbPrice * (long) qty;
-                totalAmount += lineTotal;
-
-                OrderItem oi = new OrderItem();
-                oi.setProductId(productId);
-                oi.setProductName(dbName);
-                oi.setUnitPrice(dbPrice);
-                oi.setQuantity(qty);
-                oi.setLineTotal(lineTotal);
-                verifiedItems.add(oi);
             }
 
+            // Buoc 2: Luu don hang
             String orderCode = generateOrderCode();
             order.setOrderCode(orderCode);
             order.setTotalAmount(totalAmount);
             order.setStatus("PENDING");
 
             int orderId;
-            try (PreparedStatement orderPs = conn.prepareStatement(insertOrderSql, Statement.RETURN_GENERATED_KEYS)) {
-                orderPs.setString(1, orderCode);
-                orderPs.setInt(2, order.getUserId());
-                orderPs.setString(3, order.getReceiverName());
-                orderPs.setString(4, order.getReceiverPhone());
-                orderPs.setString(5, order.getShippingAddress());
-                orderPs.setString(6, order.getPaymentMethod());
-                orderPs.setString(7, order.getNote() == null ? "" : order.getNote());
-                orderPs.setLong(8, totalAmount);
-                orderPs.executeUpdate();
-                try (ResultSet keys = orderPs.getGeneratedKeys()) {
-                    if (!keys.next()) {
-                        throw new SQLException("Không tạo được mã đơn hàng.");
-                    }
+            try (PreparedStatement ps = conn.prepareStatement(insertOrderSql, Statement.RETURN_GENERATED_KEYS)) {
+                ps.setString(1, orderCode);
+                ps.setInt(2, order.getUserId());
+                ps.setString(3, order.getReceiverName());
+                ps.setString(4, order.getReceiverPhone());
+                ps.setString(5, order.getShippingAddress());
+                ps.setString(6, order.getPaymentMethod());
+                ps.setString(7, order.getNote() == null ? "" : order.getNote());
+                ps.setLong(8, totalAmount);
+                ps.executeUpdate();
+                try (ResultSet keys = ps.getGeneratedKeys()) {
+                    keys.next();
                     orderId = keys.getInt(1);
                 }
             }
             order.setId(orderId);
 
-            try (PreparedStatement itemPs = conn.prepareStatement(insertItemSql)) {
-                for (int i = 0; i < verifiedItems.size(); i++) {
-                    OrderItem oi = verifiedItems.get(i);
-                    oi.setOrderId(orderId);
-                    itemPs.setInt(1, orderId);
-                    itemPs.setInt(2, oi.getProductId());
-                    itemPs.setString(3, oi.getProductName());
-                    itemPs.setLong(4, oi.getUnitPrice());
-                    itemPs.setInt(5, oi.getQuantity());
-                    itemPs.setLong(6, oi.getLineTotal());
-                    itemPs.addBatch();
+            // Buoc 3: Luu chi tiet don hang va tru ton kho
+            for (int i = 0; i < items.size(); i++) {
+                OrderItem oi = items.get(i);
+                oi.setOrderId(orderId);
+                try (PreparedStatement ps = conn.prepareStatement(insertItemSql)) {
+                    ps.setInt(1, orderId);
+                    ps.setInt(2, oi.getProductId());
+                    ps.setString(3, oi.getProductName());
+                    ps.setLong(4, oi.getUnitPrice());
+                    ps.setInt(5, oi.getQuantity());
+                    ps.setLong(6, oi.getLineTotal());
+                    ps.executeUpdate();
                 }
-                itemPs.executeBatch();
+                try (PreparedStatement ps = conn.prepareStatement(deductStockSql)) {
+                    ps.setInt(1, oi.getQuantity());
+                    ps.setInt(2, oi.getProductId());
+                    ps.executeUpdate();
+                }
             }
 
             conn.commit();
-            order.setItems(verifiedItems);
+            order.setItems(items);
             return order;
-        } catch (SQLException e) {
-            rollbackQuietly(conn);
-            throw e;
-        } catch (RuntimeException e) {
+        } catch (SQLException | RuntimeException e) {
             rollbackQuietly(conn);
             throw e;
         } finally {
@@ -274,32 +257,20 @@ public class OrderDAO {
             conn = DBConnection.getConnection();
             conn.setAutoCommit(false);
 
-            String currentStatus = null;
-            try (PreparedStatement ps = conn.prepareStatement("SELECT status FROM orders WHERE id = ? FOR UPDATE")) {
-                ps.setInt(1, orderId);
-                try (ResultSet rs = ps.executeQuery()) {
-                    if (rs.next()) {
-                        currentStatus = rs.getString("status");
-                    }
-                }
-            }
+            String currentStatus = getCurrentStatus(conn, orderId, null);
             if (currentStatus == null) {
                 conn.rollback();
                 return false;
             }
-            if ("CANCELLED".equals(currentStatus) || "COMPLETED".equals(currentStatus)) {
+            if (!"PENDING".equals(currentStatus)) {
                 conn.rollback();
-                throw new IllegalStateException("Không thể thay đổi trạng thái đơn hàng đã hoàn thành hoặc đã hủy.");
-            }
-            if (currentStatus.equals(newStatus)) {
-                conn.rollback();
-                return true;
+                throw new IllegalStateException("Đơn hàng đã hoàn thành hoặc đã hủy, không thể thay đổi trạng thái.");
             }
 
-            try (PreparedStatement upd = conn.prepareStatement("UPDATE orders SET status = ? WHERE id = ?")) {
-                upd.setString(1, newStatus);
-                upd.setInt(2, orderId);
-                upd.executeUpdate();
+            try (PreparedStatement ps = conn.prepareStatement("UPDATE orders SET status = ? WHERE id = ?")) {
+                ps.setString(1, newStatus);
+                ps.setInt(2, orderId);
+                ps.executeUpdate();
             }
 
             if ("CANCELLED".equals(newStatus)) {
@@ -308,10 +279,7 @@ public class OrderDAO {
 
             conn.commit();
             return true;
-        } catch (SQLException e) {
-            rollbackQuietly(conn);
-            throw e;
-        } catch (RuntimeException e) {
+        } catch (SQLException | RuntimeException e) {
             rollbackQuietly(conn);
             throw e;
         } finally {
@@ -325,17 +293,7 @@ public class OrderDAO {
             conn = DBConnection.getConnection();
             conn.setAutoCommit(false);
 
-            String currentStatus = null;
-            try (PreparedStatement ps = conn.prepareStatement(
-                    "SELECT status FROM orders WHERE id = ? AND user_id = ? FOR UPDATE")) {
-                ps.setInt(1, orderId);
-                ps.setInt(2, userId);
-                try (ResultSet rs = ps.executeQuery()) {
-                    if (rs.next()) {
-                        currentStatus = rs.getString("status");
-                    }
-                }
-            }
+            String currentStatus = getCurrentStatus(conn, orderId, Integer.valueOf(userId));
             if (currentStatus == null) {
                 conn.rollback();
                 throw new IllegalStateException("Không tìm thấy đơn hàng của bạn.");
@@ -345,19 +303,15 @@ public class OrderDAO {
                 throw new IllegalStateException("Chỉ có thể hủy đơn hàng khi đang ở trạng thái Chờ xác nhận.");
             }
 
-            try (PreparedStatement upd = conn.prepareStatement(
-                    "UPDATE orders SET status = 'CANCELLED' WHERE id = ?")) {
-                upd.setInt(1, orderId);
-                upd.executeUpdate();
+            try (PreparedStatement ps = conn.prepareStatement("UPDATE orders SET status = 'CANCELLED' WHERE id = ?")) {
+                ps.setInt(1, orderId);
+                ps.executeUpdate();
             }
             restoreStockForOrder(conn, orderId);
 
             conn.commit();
             return true;
-        } catch (SQLException e) {
-            rollbackQuietly(conn);
-            throw e;
-        } catch (RuntimeException e) {
+        } catch (SQLException | RuntimeException e) {
             rollbackQuietly(conn);
             throw e;
         } finally {
@@ -365,16 +319,30 @@ public class OrderDAO {
         }
     }
 
+    private String getCurrentStatus(Connection conn, int orderId, Integer userId) throws SQLException {
+        String sql = userId == null
+                ? "SELECT status FROM orders WHERE id = ?"
+                : "SELECT status FROM orders WHERE id = ? AND user_id = ?";
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, orderId);
+            if (userId != null) {
+                ps.setInt(2, userId.intValue());
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getString("status") : null;
+            }
+        }
+    }
+
     private void restoreStockForOrder(Connection conn, int orderId) throws SQLException {
         List<OrderItem> items = findItemsByOrderId(conn, orderId);
-        try (PreparedStatement ps = conn.prepareStatement("UPDATE products SET stock = stock + ? WHERE id = ?")) {
-            for (int i = 0; i < items.size(); i++) {
-                OrderItem oi = items.get(i);
+        for (int i = 0; i < items.size(); i++) {
+            OrderItem oi = items.get(i);
+            try (PreparedStatement ps = conn.prepareStatement("UPDATE products SET stock = stock + ? WHERE id = ?")) {
                 ps.setInt(1, oi.getQuantity());
                 ps.setInt(2, oi.getProductId());
-                ps.addBatch();
+                ps.executeUpdate();
             }
-            ps.executeBatch();
         }
     }
 

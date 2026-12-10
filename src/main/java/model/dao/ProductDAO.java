@@ -294,29 +294,26 @@ public class ProductDAO {
         }
     }
 
-    public String deleteOrDeactivate(int id) throws SQLException {
-        String checkSql = "SELECT COUNT(*) FROM order_items WHERE product_id = ?";
+    public int countOrderItemsByProduct(int productId) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM order_items WHERE product_id = ?";
         try (Connection conn = DBConnection.getConnection();
-             PreparedStatement checkPs = conn.prepareStatement(checkSql)) {
-            checkPs.setInt(1, id);
-            int refCount = 0;
-            try (ResultSet rs = checkPs.executeQuery()) {
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, productId);
+            try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    refCount = rs.getInt(1);
+                    return rs.getInt(1);
                 }
             }
-            if (refCount > 0) {
-                try (PreparedStatement hidePs = conn.prepareStatement("UPDATE products SET active = 0 WHERE id = ?")) {
-                    hidePs.setInt(1, id);
-                    hidePs.executeUpdate();
-                }
-                return "DEACTIVATED";
-            } else {
-                try (PreparedStatement delPs = conn.prepareStatement("DELETE FROM products WHERE id = ?")) {
-                    delPs.setInt(1, id);
-                    return delPs.executeUpdate() > 0 ? "DELETED" : "NOT_FOUND";
-                }
-            }
+        }
+        return 0;
+    }
+
+    public boolean delete(int id) throws SQLException {
+        String sql = "DELETE FROM products WHERE id = ?";
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            return ps.executeUpdate() > 0;
         }
     }
 }

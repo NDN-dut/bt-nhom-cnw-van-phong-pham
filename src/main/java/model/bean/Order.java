@@ -18,7 +18,7 @@ public class Order implements Serializable {
     private String paymentMethod; // COD | BANK_TRANSFER
     private String note;
     private long totalAmount;
-    private String status; // PENDING | CONFIRMED | SHIPPING | COMPLETED | CANCELLED
+    private String status; // PENDING | COMPLETED | CANCELLED
     private Timestamp createdAt;
     private Timestamp updatedAt;
     private List<OrderItem> items = new ArrayList<OrderItem>();
@@ -124,10 +124,6 @@ public class Order implements Serializable {
     public String getStatusLabel() {
         if ("PENDING".equals(status)) {
             return "Chờ xác nhận";
-        } else if ("CONFIRMED".equals(status)) {
-            return "Đã xác nhận";
-        } else if ("SHIPPING".equals(status)) {
-            return "Đang giao hàng";
         } else if ("COMPLETED".equals(status)) {
             return "Hoàn thành";
         } else if ("CANCELLED".equals(status)) {
@@ -139,10 +135,6 @@ public class Order implements Serializable {
     public String getStatusBadgeClass() {
         if ("PENDING".equals(status)) {
             return "badge-warning";
-        } else if ("CONFIRMED".equals(status)) {
-            return "badge-info";
-        } else if ("SHIPPING".equals(status)) {
-            return "badge-primary";
         } else if ("COMPLETED".equals(status)) {
             return "badge-success";
         } else if ("CANCELLED".equals(status)) {
