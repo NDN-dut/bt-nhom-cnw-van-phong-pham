@@ -2,6 +2,10 @@
 -- DATABASE: Website Kinh Doanh Van Phong Pham
 -- Tuong thich: MySQL 5.7+ / MySQL 8.x / MariaDB 10.4+ (XAMPP)
 -- Ma hoa: UTF-8 (utf8mb4) ho tro day du tieng Viet co dau
+-- Ban khoi tao day du: da gom thay doi trong admin_management.sql va category_images.sql.
+-- Bao gom anh danh muc, ly do huy don va lich su thay doi ton kho.
+-- Chi can chay file nay khi tao moi database, cac bang va du lieu mau.
+-- CANH BAO: Chay lai file se xoa toan bo database van_phong_pham hien co.
 -- ============================================================================
 
 DROP DATABASE IF EXISTS van_phong_pham;
@@ -106,6 +110,11 @@ CREATE TABLE order_items (
     INDEX idx_order_items_order (order_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- ============================================================================
+-- 6. Lich su ton kho (nhap kho, dieu chinh, dat hang va hoan kho khi huy don)
+-- Luu ten/SKU de tra cuu sau khi san pham duoc doi ten hoac xoa.
+-- request_id ngan ghi nhan trung khi gui lai bieu mau dieu chinh kho.
+-- ============================================================================
 CREATE TABLE IF NOT EXISTS stock_movements (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     product_id INT NULL,
