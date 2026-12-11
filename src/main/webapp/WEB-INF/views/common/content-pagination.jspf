@@ -1,0 +1,21 @@
+<c:if test="${totalPages gt 1}">
+    <nav class="pagination" aria-label="Phân trang">
+        <c:if test="${currentPage gt 1}">
+            <c:url var="previousUrl" value="${paginationPath}">
+                <c:param name="page" value="${currentPage - 1}"/>
+                <c:param name="q" value="${keyword}"/>
+                <c:param name="status" value="${statusFilter}"/>
+            </c:url>
+            <a href="<c:out value='${previousUrl}'/>">Trước</a>
+        </c:if>
+        <span>Trang ${currentPage} / ${totalPages}</span>
+        <c:if test="${currentPage lt totalPages}">
+            <c:url var="nextUrl" value="${paginationPath}">
+                <c:param name="page" value="${currentPage + 1}"/>
+                <c:param name="q" value="${keyword}"/>
+                <c:param name="status" value="${statusFilter}"/>
+            </c:url>
+            <a href="<c:out value='${nextUrl}'/>">Sau</a>
+        </c:if>
+    </nav>
+</c:if>

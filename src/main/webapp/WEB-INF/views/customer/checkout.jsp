@@ -14,6 +14,8 @@
 <h1 class="section-title mb-16">Thông tin giao hàng &amp; thanh toán</h1>
 
 <form action="${ctx}/checkout" method="post">
+    <input type="hidden" name="csrfToken" value="${publicCsrfToken}">
+    <input type="hidden" name="checkoutRequestId" value="${checkoutRequestId}">
     <div class="two-col-layout">
         <div class="panel-card">
             <h2 style="margin:0 0 16px;font-size:18px;">1. Thông tin người nhận</h2>

@@ -62,11 +62,12 @@ public class AdminAuthFilter implements Filter {
             if ("POST".equals(request.getMethod())) {
                 request.setCharacterEncoding("UTF-8");
                 String contentType = request.getContentType();
-                if ("/admin/categories".equals(path) && contentType != null && contentType.startsWith("multipart/form-data")) {
+                if (("/admin/categories".equals(path) || "/admin/posts".equals(path))
+                        && contentType != null && contentType.startsWith("multipart/form-data")) {
                     try {
                         request.getParts();
                     } catch (IllegalStateException e) {
-                        session.setAttribute("flashError", "Ảnh danh mục không được vượt quá 5 MB.");
+                        session.setAttribute("flashError", "Ảnh tải lên không được vượt quá 5 MB.");
                         response.sendRedirect(request.getContextPath() + path);
                         return;
                     }

@@ -20,6 +20,7 @@ public class Order implements Serializable {
     private long totalAmount;
     private String status; // PENDING | COMPLETED | CANCELLED
     private String cancellationReason;
+    private String checkoutRequestId;
     private Timestamp createdAt;
     private Timestamp updatedAt;
     private List<OrderItem> items = new ArrayList<OrderItem>();
@@ -143,6 +144,9 @@ public class Order implements Serializable {
         }
         return "badge-neutral";
     }
+
+    public String getCheckoutRequestId() { return checkoutRequestId; }
+    public void setCheckoutRequestId(String value) { checkoutRequestId = value; }
 
     public String getCancellationReason() {
         return cancellationReason;

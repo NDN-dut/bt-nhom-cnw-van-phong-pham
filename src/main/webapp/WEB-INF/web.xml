@@ -10,7 +10,7 @@
     <!-- Bump the asset version when the shared stylesheet or JavaScript changes. -->
     <context-param>
         <param-name>assetVersion</param-name>
-        <param-value>20261211-category-13</param-value>
+        <param-value>20261211-footer-12</param-value>
     </context-param>
 
     <welcome-file-list>

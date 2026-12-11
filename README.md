@@ -141,3 +141,16 @@ git push -u origin main
    git push -u origin feature/ten-tinh-nang
    ```
 4. **Không** commit các thư mục/file sau (đã chặn sẵn trong `.gitignore`): `target/`, `.idea/`, `.settings/`, `.vscode/`, `*.war`, `src/main/resources/db.local.properties`.
+
+## Bài viết, thông tin cửa hàng và liên hệ
+
+- Tạo mới database bằng database/schema.sql. File này đặt lại database và chứa toàn bộ cấu trúc, dữ liệu mẫu.
+- Với database hiện có, chọn van_phong_pham, chạy database/admin_management.sql, database/category_images.sql, rồi database/content_support.sql. Các script có thể chạy lại.
+- Thông tin liên hệ dùng chung nằm trong src/main/resources/store.properties.
+- Trang khách gồm /about, /shopping-guide, /shipping-returns, /faq, /blogs, /contact. /buy-now dẫn tới danh sách sản phẩm.
+- Admin quản lý bài viết tại /admin/posts và xử lý liên hệ tại /admin/contacts.
+- Bài viết hỗ trợ văn bản nhiều đoạn và ảnh bìa JPG/PNG tối đa 5 MB. Chọn trạng thái Nháp để ẩn bài. Ba bài viết mẫu được thêm khi khởi tạo hoặc nâng cấp.
+- Trang chi tiết có ảnh bìa ngang, tác giả/ngày đăng và cột nội dung riêng. Trong nội dung, viết mỗi đoạn trên một dòng; dùng `## ` ở đầu dòng cho tiêu đề mục. Nội dung luôn được hiển thị dưới dạng văn bản an toàn.
+- Ba bài mẫu đã được viết mở rộng và có ảnh bìa minh họa tạo bằng AI, lưu tại `src/main/webapp/assets/images/blog/`. Bản khởi tạo đầy đủ nằm trong `database/schema.sql`. Với database đã có ba bài cũ, chạy `database/sample_articles.sql` để cập nhật phần mô tả, nội dung và ảnh của đúng ba slug mẫu, giữ ngày đăng và trạng thái; sao lưu bài mẫu đã tự chỉnh trước khi chạy.
+- Gửi liên hệ được lưu trong MySQL, có mã yêu cầu và giới hạn một yêu cầu mới mỗi 30 giây trong một phiên trình duyệt. Admin lưu ghi chú nội bộ và trạng thái xử lý.
+- Checkout dùng mã yêu cầu duy nhất để chống tạo đơn trùng khi gửi lại biểu mẫu.

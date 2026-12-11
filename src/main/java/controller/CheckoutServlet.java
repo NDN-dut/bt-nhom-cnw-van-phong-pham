@@ -5,6 +5,7 @@ import model.bean.Order;
 import model.bean.User;
 import model.bo.OrderBO;
 import util.ValidationUtil;
+import util.FormTokens;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -43,6 +44,7 @@ public class CheckoutServlet extends BaseServlet {
             }
 
             loadStorefrontNav(request);
+            request.setAttribute("checkoutRequestId", FormTokens.get(session, "checkoutRequestId"));
             request.setAttribute("receiverName", currentUser.getFullName());
             request.setAttribute("receiverPhone", currentUser.getPhone());
             request.setAttribute("shippingAddress", currentUser.getAddress());
@@ -65,6 +67,12 @@ public class CheckoutServlet extends BaseServlet {
 
         HttpSession session = request.getSession(true);
         Map<Integer, CartItem> cart = getOrCreateCart(session);
+        request.setCharacterEncoding("UTF-8");
+        if (!FormTokens.matches(session, "publicCsrfToken", request.getParameter("csrfToken"))) {
+            response.sendError(403);
+            return;
+        }
+        String requestId = request.getParameter("checkoutRequestId");
 
         String receiverName = ValidationUtil.trim(request.getParameter("receiverName"));
         String receiverPhone = ValidationUtil.trim(request.getParameter("receiverPhone"));
@@ -75,10 +83,20 @@ public class CheckoutServlet extends BaseServlet {
         try {
             Order createdOrder;
             synchronized (cart) {
-                createdOrder = orderBO.placeOrder(
-                        currentUser, cart, receiverName, receiverPhone, shippingAddress, paymentMethod, note);
-                cart.clear();
-                syncCartCount(session);
+                if (!FormTokens.isUuid(requestId)) {
+                    throw new IllegalArgumentException("Biểu mẫu đặt hàng không hợp lệ. Vui lòng tải lại trang.");
+                }
+                createdOrder = orderBO.findByCheckoutRequest(currentUser.getId(), requestId);
+                if (createdOrder == null) {
+                    if (!FormTokens.matches(session, "checkoutRequestId", requestId)) {
+                        throw new IllegalArgumentException("Biểu mẫu đặt hàng đã hết hạn. Vui lòng tải lại trang.");
+                    }
+                    createdOrder = orderBO.placeOrder(
+                            currentUser, cart, receiverName, receiverPhone, shippingAddress, paymentMethod, note, requestId);
+                    cart.clear();
+                    syncCartCount(session);
+                    session.removeAttribute("checkoutRequestId");
+                }
             }
             session.setAttribute("lastOrderId", Integer.valueOf(createdOrder.getId()));
             setFlashSuccess(request, "Đặt hàng thành công! Mã đơn hàng của bạn là " + createdOrder.getOrderCode() + ".");
@@ -89,6 +107,7 @@ public class CheckoutServlet extends BaseServlet {
                 loadStorefrontNav(request);
             } catch (SQLException ignored) {
             }
+            request.setAttribute("checkoutRequestId", FormTokens.get(session, "checkoutRequestId"));
             request.setAttribute("errorMessage", e.getMessage());
             loadCartContents(request, cart);
             request.setAttribute("receiverName", receiverName);

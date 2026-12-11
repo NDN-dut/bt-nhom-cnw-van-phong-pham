@@ -28,6 +28,8 @@
             <a href="${ctx}/admin/inventory" class="${adminMenu eq 'inventory' ? 'active' : ''}">Kho hàng</a>
             <a href="${ctx}/admin/orders" class="${adminMenu eq 'orders' ? 'active' : ''}">Đơn hàng</a>
             <a href="${ctx}/admin/reports" class="${adminMenu eq 'reports' ? 'active' : ''}">Báo cáo</a>
+            <a href="${ctx}/admin/posts" class="${adminMenu eq 'posts' ? 'active' : ''}">Bài viết</a>
+            <a href="${ctx}/admin/contacts" class="${adminMenu eq 'contacts' ? 'active' : ''}">Liên hệ</a>
             <a href="${ctx}/admin/users" class="${adminMenu eq 'users' ? 'active' : ''}">Tài khoản</a>
         </nav>
 

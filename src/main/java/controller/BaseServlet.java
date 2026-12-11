@@ -22,6 +22,8 @@ public abstract class BaseServlet extends HttpServlet {
 
     protected void forward(HttpServletRequest request, HttpServletResponse response, String viewPath)
             throws ServletException, IOException {
+        request.setAttribute("storeInfo", model.bean.StoreInfo.INSTANCE);
+        request.setAttribute("publicCsrfToken", util.FormTokens.get(request.getSession(true), "publicCsrfToken"));
         request.getRequestDispatcher(viewPath).forward(request, response);
     }
 

@@ -27,6 +27,16 @@ public class OrderBO {
     public Order placeOrder(User user, Map<Integer, CartItem> cart, String receiverName,
                             String receiverPhone, String shippingAddress,
                             String paymentMethod, String note) throws SQLException {
+        return placeOrder(user, cart, receiverName, receiverPhone, shippingAddress, paymentMethod, note, null);
+    }
+
+    public Order findByCheckoutRequest(int userId, String requestId) throws SQLException {
+        return orderDAO.findByCheckoutRequest(userId, requestId);
+    }
+
+    public Order placeOrder(User user, Map<Integer, CartItem> cart, String receiverName,
+                            String receiverPhone, String shippingAddress, String paymentMethod,
+                            String note, String requestId) throws SQLException {
         if (user == null) {
             throw new IllegalArgumentException("Vui lòng đăng nhập để đặt hàng.");
         }
@@ -52,13 +62,22 @@ public class OrderBO {
 
         Order order = new Order();
         order.setUserId(user.getId());
+        order.setCheckoutRequestId(requestId);
         order.setReceiverName(cleanName);
         order.setReceiverPhone(cleanPhone);
         order.setShippingAddress(cleanAddress);
         order.setPaymentMethod(cleanMethod);
         order.setNote(cleanNote);
 
-        return orderDAO.createOrder(order, cartBO.toList(cart));
+        try {
+            return orderDAO.createOrder(order, cartBO.toList(cart));
+        } catch (java.sql.SQLIntegrityConstraintViolationException e) {
+            Order existing = orderDAO.findByCheckoutRequest(user.getId(), requestId);
+            if (existing != null) {
+                return existing;
+            }
+            throw e;
+        }
     }
 
     public List<Order> getOrdersByUser(int userId) throws SQLException {

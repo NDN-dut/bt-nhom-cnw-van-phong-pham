@@ -61,8 +61,8 @@ public class OrderDAO {
     public Order createOrder(Order order, List<CartItem> cartItems) throws SQLException {
         String checkStockSql = "SELECT name, price, stock, active FROM products WHERE id = ? FOR UPDATE";
         String insertOrderSql = "INSERT INTO orders (order_code, user_id, receiver_name, receiver_phone, "
-                + "shipping_address, payment_method, note, total_amount, status) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'PENDING')";
+                + "shipping_address, payment_method, note, total_amount, status, checkout_request_id) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'PENDING', ?)";
         String insertItemSql = "INSERT INTO order_items (order_id, product_id, product_name, unit_price, quantity, line_total) "
                 + "VALUES (?, ?, ?, ?, ?, ?)";
 
@@ -123,6 +123,7 @@ public class OrderDAO {
                 ps.setString(6, order.getPaymentMethod());
                 ps.setString(7, order.getNote() == null ? "" : order.getNote());
                 ps.setLong(8, totalAmount);
+                ps.setString(9, order.getCheckoutRequestId());
                 ps.executeUpdate();
                 try (ResultSet keys = ps.getGeneratedKeys()) {
                     keys.next();
@@ -158,6 +159,18 @@ public class OrderDAO {
             throw e;
         } finally {
             closeQuietly(conn);
+        }
+    }
+
+    public Order findByCheckoutRequest(int userId, String requestId) throws SQLException {
+        String sql = "SELECT o.*, u.username FROM orders o JOIN users u ON o.user_id=u.id"
+                + " WHERE o.user_id=? AND o.checkout_request_id=?";
+        try (Connection conn=DBConnection.getConnection(); PreparedStatement ps=conn.prepareStatement(sql)) {
+            ps.setInt(1,userId);
+            ps.setString(2,requestId);
+            try (ResultSet rs=ps.executeQuery()) {
+                return rs.next() ? mapOrder(rs) : null;
+            }
         }
     }
 

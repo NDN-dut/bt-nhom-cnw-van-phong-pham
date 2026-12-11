@@ -13,7 +13,7 @@
     <link rel="icon" type="image/svg+xml" href="${ctx}/assets/images/snn_ecommerce_logo.svg">
     <link rel="stylesheet" href="${ctx}/assets/css/style.css?v=${initParam.assetVersion}">
 </head>
-<body>
+<body class="${articlePage ? 'article-view' : ''}">
 <header class="site-header">
     <div class="storefront-header-row">
         <a href="${ctx}/home" class="storefront-logo">
@@ -40,12 +40,17 @@
                     </c:forEach>
                 </ul>
             </details>
-            <a href="${ctx}/pages">
-                Trang
-                <svg class="storefront-chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                    <path d="m4 6 4 4 4-4"/>
-                </svg>
-            </a>
+            <details class="storefront-disclosure storefront-pages" data-storefront-hover>
+                <summary>Trang
+                    <svg class="storefront-chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+                </summary>
+                <ul class="storefront-panel storefront-menu">
+                    <li><a href="${ctx}/about">Giới thiệu</a></li>
+                    <li><a href="${ctx}/shopping-guide">Hướng dẫn mua hàng</a></li>
+                    <li><a href="${ctx}/shipping-returns">Giao hàng &amp; đổi trả</a></li>
+                    <li><a href="${ctx}/faq">Câu hỏi thường gặp</a></li>
+                </ul>
+            </details>
             <a href="${ctx}/blogs">Bài viết</a>
             <a href="${ctx}/contact">Liên hệ</a>
             <a href="${ctx}/buy-now">Mua ngay</a>
