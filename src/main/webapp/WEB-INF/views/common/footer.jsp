@@ -45,6 +45,9 @@
         </div>
     </div>
 </footer>
-<script src="${pageContext.request.contextPath}/assets/js/app.js"></script>
+<c:if test="${empty requestScope.cartQuantity}">
+    <%@ include file="cart-drawer.jspf" %>
+</c:if>
+<script src="${pageContext.request.contextPath}/assets/js/app.js?v=${initParam.assetVersion}"></script>
 </body>
 </html>

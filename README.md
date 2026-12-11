@@ -83,6 +83,10 @@ van-phong-pham/
 2. Mở trình duyệt vào `http://localhost/phpmyadmin` -> chọn tab **Import** -> chọn file `database/schema.sql` -> bấm **Import**.
    *(Hoặc chạy bằng dòng lệnh: `mysql -u root < database/schema.sql`)*
 
+Nếu đã có database từ phiên bản trước, chọn schema `van_phong_pham` và chạy `database/admin_management.sql` để thêm lịch sử kho và lý do hủy đơn vào dữ liệu hiện có. Có thể chạy lại file nâng cấp. File `schema.sql` dùng để khởi tạo mới và sẽ xóa database cũ nếu import lại.
+
+Để nâng cấp phần ảnh danh mục trên database hiện có, sao lưu dữ liệu rồi chạy `database/category_images.sql` trước khi triển khai WAR. Trong **Quản trị → Danh mục**, chọn ảnh JPG hoặc PNG (tối đa 5 MB) khi tạo hoặc sửa. Để trống ô ảnh để giữ ảnh cũ, hoặc chọn **Gỡ ảnh hiện tại** để về ảnh mặc định. Khi triển khai lâu dài, cấu hình `-Dvpp.upload.dir` trỏ tới thư mục lưu trữ bên ngoài `target` và sao lưu thư mục này cùng database.
+
 ### Bước 2: Cấu hình kết nối CSDL (nếu máy bạn khác mật khẩu XAMPP mặc định)
 - Mặc định file `src/main/resources/db.properties` kết nối tới `localhost:3306`, database `van_phong_pham`, user `root`, mật khẩu rỗng.
 - Nếu máy bạn có đặt mật khẩu MySQL khác:

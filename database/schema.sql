@@ -35,6 +35,7 @@ CREATE TABLE categories (
     name VARCHAR(100) NOT NULL UNIQUE,
     slug VARCHAR(120) NOT NULL UNIQUE,
     description VARCHAR(255) DEFAULT '',
+    image_path VARCHAR(255) NULL,
     display_order INT NOT NULL DEFAULT 0,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -78,6 +79,7 @@ CREATE TABLE orders (
     note VARCHAR(500) DEFAULT '',
     total_amount DECIMAL(14, 0) NOT NULL,
     status ENUM('PENDING', 'COMPLETED', 'CANCELLED') NOT NULL DEFAULT 'PENDING',
+    cancellation_reason VARCHAR(255) NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT fk_orders_user FOREIGN KEY (user_id)
@@ -104,6 +106,24 @@ CREATE TABLE order_items (
     INDEX idx_order_items_order (order_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS stock_movements (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    product_id INT NULL,
+    product_sku VARCHAR(40) NOT NULL,
+    product_name VARCHAR(180) NOT NULL,
+    actor_id INT NOT NULL,
+    stock_before INT NOT NULL,
+    stock_after INT NOT NULL,
+    reason VARCHAR(255) NOT NULL,
+    request_id CHAR(36) NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY uq_stock_movement_request (request_id),
+    INDEX idx_stock_movements_product (product_id, id),
+    CONSTRAINT fk_stock_movements_product FOREIGN KEY (product_id)
+        REFERENCES products(id) ON DELETE SET NULL,
+    CONSTRAINT fk_stock_movements_actor FOREIGN KEY (actor_id) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- ============================================================================
 -- DU LIEU MAU (SEED DATA)
 -- Tai khoan mac dinh:
@@ -117,13 +137,13 @@ INSERT INTO users (username, password, full_name, email, phone, address, role, a
 ('khachhang', '123456', 'Trần Minh Thư', 'minhthu@gmail.com', '0912345678', '128 Điện Biên Phủ, Thanh Khê, Đà Nẵng', 'CUSTOMER', 1),
 ('nguyenvana', '123456', 'Nguyễn Văn An', 'nguyenvana@gmail.com', '0987654321', '45 Lê Duẩn, Hải Châu, Đà Nẵng', 'CUSTOMER', 1);
 
-INSERT INTO categories (id, name, slug, description, display_order) VALUES
-(1, 'Bút viết', 'but-viet', 'Bút bi, bút gel, bút máy, bút chì và bút dạ quang chất lượng cao', 1),
-(2, 'Sổ tay & Vở viết', 'so-tay-vo-viet', 'Sổ bìa da, vở kẻ ngang, sổ lò xo và giấy ghi chú học tập - văn phòng', 2),
-(3, 'Giấy in & Giấy photo', 'giay-in-giay-photo', 'Giấy A4, A3 định lượng chuẩn cho máy in văn phòng và in ấn tài liệu', 3),
-(4, 'Lưu trữ hồ sơ', 'luu-tru-ho-so', 'Bìa còng, bìa lá, bìa trình ký, kẹp hồ sơ và hộp đựng chứng từ', 4),
-(5, 'Dụng cụ văn phòng', 'dung-cu-van-phong', 'Bấm kim, kéo, kẹp giấy, băng keo và phụ kiện bàn làm việc', 5),
-(6, 'Học tập & Thiết bị', 'hoc-tap-thiet-bi', 'Máy tính bỏ túi, thước kẻ, hộp bút, bảng trắng và dụng cụ kỹ thuật', 6);
+INSERT INTO categories (id, name, slug, description, display_order, image_path) VALUES
+(1, 'Bút viết', 'but-viet', 'Bút bi, bút gel, bút máy, bút chì và bút dạ quang chất lượng cao', 1, 'assets/images/products/but-gel-deli.jpg'),
+(2, 'Sổ tay & Vở viết', 'so-tay-vo-viet', 'Sổ bìa da, vở kẻ ngang, sổ lò xo và giấy ghi chú học tập - văn phòng', 2, 'assets/images/categories/so-tay-vo-viet.jpg'),
+(3, 'Giấy in & Giấy photo', 'giay-in-giay-photo', 'Giấy A4, A3 định lượng chuẩn cho máy in văn phòng và in ấn tài liệu', 3, 'assets/images/categories/giay-in-giay-photo.jpg'),
+(4, 'Lưu trữ hồ sơ', 'luu-tru-ho-so', 'Bìa còng, bìa lá, bìa trình ký, kẹp hồ sơ và hộp đựng chứng từ', 4, 'assets/images/products/bia-cong-a4.jpg'),
+(5, 'Dụng cụ văn phòng', 'dung-cu-van-phong', 'Bấm kim, kéo, kẹp giấy, băng keo và phụ kiện bàn làm việc', 5, 'assets/images/categories/dung-cu-van-phong.jpg'),
+(6, 'Học tập & Thiết bị', 'hoc-tap-thiet-bi', 'Máy tính bỏ túi, thước kẻ, hộp bút, bảng trắng và dụng cụ kỹ thuật', 6, 'assets/images/products/may-tinh-casio.jpg');
 
 INSERT INTO products (category_id, sku, name, brand, unit, price, stock, image_url, short_description, description, featured, active) VALUES
 (1, 'BV-TL027', 'Hộp 20 Bút Bi Thiên Long TL-027 Mực Xanh', 'Thiên Long', 'Hộp', 95000, 65, 'assets/images/products/but-bi-thien-long.jpg',

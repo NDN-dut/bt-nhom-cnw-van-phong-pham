@@ -54,6 +54,7 @@
                             </c:when>
                             <c:otherwise>
                                 <form action="${ctx}/admin/users" method="post" class="inline-form">
+                                    <input type="hidden" name="csrfToken" value="${adminCsrfToken}">
                                     <input type="hidden" name="userId" value="${u.id}">
                                     <select name="role" class="form-control" style="width:auto;padding:5px 8px;font-size:13px;">
                                         <option value="CUSTOMER" ${u.role eq 'CUSTOMER' ? 'selected' : ''}>Khách hàng</option>

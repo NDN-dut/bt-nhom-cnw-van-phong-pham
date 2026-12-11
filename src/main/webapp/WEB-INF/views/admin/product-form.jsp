@@ -19,6 +19,7 @@
 </div>
 
 <form action="${ctx}/admin/products" method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrfToken" value="${adminCsrfToken}">
     <input type="hidden" name="action" value="save">
     <input type="hidden" name="id" value="${product.id}">
 
@@ -71,9 +72,16 @@
                            value="${product.price > 0 ? product.price : ''}" placeholder="VD: 45000">
                 </div>
                 <div class="form-group">
-                    <label class="form-label" for="stock">Số lượng tồn kho *</label>
-                    <input type="number" id="stock" name="stock" class="form-control" required min="0"
-                           value="${product.stock}">
+                    <c:choose>
+                        <c:when test="${product.id gt 0}">
+                            <a href="${ctx}/admin/inventory?id=${product.id}" class="btn btn-outline">Điều chỉnh tồn kho</a>
+                        </c:when>
+                        <c:otherwise>
+                            <label class="form-label" for="stock">Tồn đầu</label>
+                            <input type="number" id="stock" name="stock" class="form-control" required min="0"
+                                   value="${product.stock ge 0 ? product.stock : 0}">
+                        </c:otherwise>
+                    </c:choose>
                 </div>
             </div>
 

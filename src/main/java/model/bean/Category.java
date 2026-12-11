@@ -10,6 +10,7 @@ public class Category implements Serializable {
     private String name;
     private String slug;
     private String description;
+    private String imagePath;
     private int displayOrder;
     private int productCount;
     private Timestamp createdAt;
@@ -47,6 +48,14 @@ public class Category implements Serializable {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getImagePath() {
+        return imagePath;
+    }
+
+    public void setImagePath(String imagePath) {
+        this.imagePath = imagePath;
     }
 
     public int getDisplayOrder() {

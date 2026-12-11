@@ -34,17 +34,15 @@ public class CheckoutServlet extends BaseServlet {
         try {
             HttpSession session = request.getSession(true);
             Map<Integer, CartItem> cart = getOrCreateCart(session);
-            syncCartCount(session);
+            loadCartContents(request, cart);
 
-            if (cart.isEmpty()) {
+            if (Integer.valueOf(0).equals(request.getAttribute("cartQuantity"))) {
                 setFlashError(request, "Giỏ hàng của bạn đang trống. Hãy chọn sản phẩm trước khi thanh toán.");
                 response.sendRedirect(request.getContextPath() + "/products");
                 return;
             }
 
             loadStorefrontNav(request);
-            request.setAttribute("cartItems", cartBO.toList(cart));
-            request.setAttribute("cartTotal", Long.valueOf(cartBO.getTotalAmount(cart)));
             request.setAttribute("receiverName", currentUser.getFullName());
             request.setAttribute("receiverPhone", currentUser.getPhone());
             request.setAttribute("shippingAddress", currentUser.getAddress());
@@ -75,10 +73,13 @@ public class CheckoutServlet extends BaseServlet {
         String note = ValidationUtil.trim(request.getParameter("note"));
 
         try {
-            Order createdOrder = orderBO.placeOrder(
-                    currentUser, cart, receiverName, receiverPhone, shippingAddress, paymentMethod, note);
-            cart.clear();
-            syncCartCount(session);
+            Order createdOrder;
+            synchronized (cart) {
+                createdOrder = orderBO.placeOrder(
+                        currentUser, cart, receiverName, receiverPhone, shippingAddress, paymentMethod, note);
+                cart.clear();
+                syncCartCount(session);
+            }
             session.setAttribute("lastOrderId", Integer.valueOf(createdOrder.getId()));
             setFlashSuccess(request, "Đặt hàng thành công! Mã đơn hàng của bạn là " + createdOrder.getOrderCode() + ".");
             response.sendRedirect(request.getContextPath() + "/orders?id=" + createdOrder.getId() + "&justOrdered=1");
@@ -89,8 +90,7 @@ public class CheckoutServlet extends BaseServlet {
             } catch (SQLException ignored) {
             }
             request.setAttribute("errorMessage", e.getMessage());
-            request.setAttribute("cartItems", cartBO.toList(cart));
-            request.setAttribute("cartTotal", Long.valueOf(cartBO.getTotalAmount(cart)));
+            loadCartContents(request, cart);
             request.setAttribute("receiverName", receiverName);
             request.setAttribute("receiverPhone", receiverPhone);
             request.setAttribute("shippingAddress", shippingAddress);

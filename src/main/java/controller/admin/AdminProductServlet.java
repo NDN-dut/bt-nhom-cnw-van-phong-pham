@@ -133,7 +133,7 @@ public class AdminProductServlet extends BaseServlet {
                 }
             }
             boolean isEdit = product.getId() > 0;
-            productBO.save(product);
+            productBO.save(product, getCurrentUser(request).getId());
             setFlashSuccess(request, isEdit ? "Cập nhật sản phẩm thành công." : "Thêm sản phẩm mới thành công.");
             response.sendRedirect(request.getContextPath() + "/admin/products");
         } catch (IllegalArgumentException | IOException e) {

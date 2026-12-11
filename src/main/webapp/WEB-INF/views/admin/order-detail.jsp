@@ -3,8 +3,15 @@
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ include file="../common/admin-layout-top.jsp" %>
 
+<c:url var="listUrl" value="/admin/orders">
+    <c:param name="status" value="${statusFilter}"/>
+    <c:param name="q" value="${keyword}"/>
+    <c:param name="from" value="${fromDate}"/>
+    <c:param name="to" value="${toDate}"/>
+    <c:param name="page" value="${currentPage}"/>
+</c:url>
 <div class="mb-16">
-    <a href="${ctx}/admin/orders" class="btn btn-outline btn-sm">&larr; Quay lại danh sách đơn hàng</a>
+    <a href="<c:out value='${listUrl}'/>" class="btn btn-outline btn-sm">&larr; Quay lại danh sách đơn hàng</a>
 </div>
 
 <div class="two-col-layout">
@@ -71,19 +78,34 @@
             </div>
         </c:if>
 
+        <c:if test="${not empty order.cancellationReason}">
+            <div class="summary-row admin-order-reason">
+                <strong>Lý do hủy</strong>
+                <span><c:out value="${order.cancellationReason}"/></span>
+            </div>
+        </c:if>
+
         <c:if test="${order.status eq 'PENDING'}">
-            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-color);">
-                <h3 style="margin:0 0 10px;font-size:15px;">Duyệt / Hủy đơn hàng</h3>
+            <div class="admin-order-actions">
                 <form action="${ctx}/admin/orders" method="post">
+                    <input type="hidden" name="csrfToken" value="${adminCsrfToken}">
                     <input type="hidden" name="orderId" value="${order.id}">
                     <input type="hidden" name="returnTo" value="detail">
+                    <input type="hidden" name="status" value="COMPLETED">
+                    <%@ include file="order-list-fields.jspf" %>
+                    <button type="submit" class="btn btn-primary btn-block">Hoàn thành đơn</button>
+                </form>
+                <form action="${ctx}/admin/orders" method="post" data-confirm="Hủy đơn hàng này và hoàn lại tồn kho?">
+                    <input type="hidden" name="csrfToken" value="${adminCsrfToken}">
+                    <input type="hidden" name="orderId" value="${order.id}">
+                    <input type="hidden" name="returnTo" value="detail">
+                    <input type="hidden" name="status" value="CANCELLED">
+                    <%@ include file="order-list-fields.jspf" %>
                     <div class="form-group">
-                        <select name="status" class="form-control">
-                            <option value="COMPLETED">Hoàn thành đơn hàng</option>
-                            <option value="CANCELLED">Hủy đơn (hoàn tồn kho)</option>
-                        </select>
+                        <label for="cancelReason" class="form-label">Lý do hủy</label>
+                        <textarea id="cancelReason" name="reason" class="form-control" rows="3" maxlength="255" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-block">Cập nhật trạng thái</button>
+                    <button type="submit" class="btn btn-outline btn-block admin-cancel-button">Hủy đơn và hoàn kho</button>
                 </form>
             </div>
         </c:if>

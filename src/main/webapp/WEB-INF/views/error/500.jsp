@@ -6,7 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>500 — Lỗi hệ thống</title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="${pageContext.request.contextPath}/assets/images/snn_ecommerce_logo.svg">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/style.css?v=${initParam.assetVersion}">
 </head>
 <body>
 <div class="container" style="padding:80px 20px;">

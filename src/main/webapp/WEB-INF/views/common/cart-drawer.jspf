@@ -1,0 +1,21 @@
+<%@ page pageEncoding="UTF-8" %>
+<dialog id="cart-drawer" class="cart-drawer" aria-labelledby="cart-drawer-title">
+    <div class="cart-drawer-shell">
+        <header class="cart-drawer-header">
+            <h2 id="cart-drawer-title">
+                Giỏ hàng <span class="cart-drawer-count" data-cart-count>${headerCartCount}</span>
+            </h2>
+            <form method="dialog">
+                <button type="submit" class="cart-icon-button cart-drawer-close" aria-label="Đóng giỏ hàng" autofocus>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="m6 6 12 12M18 6 6 18"/>
+                    </svg>
+                </button>
+            </form>
+        </header>
+        <p class="cart-drawer-status" data-cart-status role="status"></p>
+        <p class="cart-drawer-error" data-cart-error hidden></p>
+        <p class="cart-drawer-loading" data-cart-loading hidden>Đang tải giỏ hàng…</p>
+        <div class="cart-drawer-content" data-cart-content></div>
+    </div>
+</dialog>

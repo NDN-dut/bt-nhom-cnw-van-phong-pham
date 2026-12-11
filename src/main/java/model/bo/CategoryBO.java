@@ -22,7 +22,7 @@ public class CategoryBO {
         return categoryDAO.findById(id);
     }
 
-    public void save(Category category) throws SQLException {
+    public void save(Category category, boolean changeImage) throws SQLException {
         String name = ValidationUtil.trim(category.getName());
         if (name.isEmpty()) {
             throw new IllegalArgumentException("Tên danh mục không được để trống.");
@@ -46,7 +46,9 @@ public class CategoryBO {
         }
 
         if (category.getId() > 0) {
-            categoryDAO.update(category);
+            if (!categoryDAO.update(category, changeImage)) {
+                throw new IllegalArgumentException("Không tìm thấy danh mục cần cập nhật.");
+            }
         } else {
             categoryDAO.insert(category);
         }

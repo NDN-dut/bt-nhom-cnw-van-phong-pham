@@ -55,7 +55,7 @@
                 </div>
             </div>
 
-            <form action="${ctx}/cart" method="post">
+            <form action="${ctx}/cart" method="post" data-cart-add>
                 <input type="hidden" name="productId" value="${product.id}">
                 <input type="hidden" name="returnTo" value="${ctx}/product?id=${product.id}">
 

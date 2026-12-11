@@ -3,6 +3,8 @@ package model.bo;
 import model.bean.CartItem;
 import model.bean.DashboardStats;
 import model.bean.Order;
+import model.bean.OrderDateRange;
+import model.bean.SalesReport;
 import model.bean.User;
 import model.dao.OrderDAO;
 import util.ValidationUtil;
@@ -18,7 +20,6 @@ public class OrderBO {
     private static final Set<String> VALID_STATUSES = new HashSet<String>(
             Arrays.asList("PENDING", "COMPLETED", "CANCELLED")
     );
-    private static final int LOW_STOCK_THRESHOLD = 10;
 
     private final OrderDAO orderDAO = new OrderDAO();
     private final CartBO cartBO = new CartBO();
@@ -76,8 +77,22 @@ public class OrderBO {
         orderDAO.cancelByCustomer(orderId, userId);
     }
 
-    public List<Order> getAllForAdmin(String status, String keyword) throws SQLException {
-        return orderDAO.findAll(status, keyword);
+    public List<Order> getAllForAdmin(String status, String keyword, OrderDateRange dates, int page, int pageSize)
+            throws SQLException {
+        return orderDAO.findAll(status, keyword, dates, page, pageSize);
+    }
+
+    public int countForAdmin(String status, String keyword, OrderDateRange dates) throws SQLException {
+        return orderDAO.countOrders(status, keyword, dates);
+    }
+
+    public String normalizeStatusFilter(String status) {
+        String clean = ValidationUtil.trim(status);
+        return VALID_STATUSES.contains(clean) ? clean : "";
+    }
+
+    public SalesReport getSalesReport(OrderDateRange dates) throws SQLException {
+        return orderDAO.getSalesReport(dates);
     }
 
     public Order getOrderDetailForAdmin(int orderId) throws SQLException {
@@ -88,16 +103,23 @@ public class OrderBO {
         return orderDAO.findRecent(limit);
     }
 
-    public void updateStatusByAdmin(int orderId, String newStatus) throws SQLException {
-        if (newStatus == null || !VALID_STATUSES.contains(newStatus)) {
+    public void updateStatusByAdmin(int orderId, String newStatus, String reason, int actorId) throws SQLException {
+        if (!"COMPLETED".equals(newStatus) && !"CANCELLED".equals(newStatus)) {
             throw new IllegalArgumentException("Trạng thái đơn hàng không hợp lệ.");
         }
-        if (!orderDAO.updateStatus(orderId, newStatus)) {
+        String cancellationReason = null;
+        if ("CANCELLED".equals(newStatus)) {
+            cancellationReason = ValidationUtil.trim(reason);
+            if (cancellationReason.isEmpty() || cancellationReason.length() > 255) {
+                throw new IllegalArgumentException("Vui lòng nhập lý do hủy trong tối đa 255 ký tự.");
+            }
+        }
+        if (!orderDAO.updateStatus(orderId, newStatus, cancellationReason, actorId)) {
             throw new IllegalArgumentException("Không tìm thấy đơn hàng cần cập nhật.");
         }
     }
 
     public DashboardStats getDashboardStats() throws SQLException {
-        return orderDAO.getDashboardStats(LOW_STOCK_THRESHOLD);
+        return orderDAO.getDashboardStats(InventoryBO.LOW_STOCK_THRESHOLD);
     }
 }

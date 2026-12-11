@@ -37,12 +37,14 @@ public abstract class BaseServlet extends HttpServlet {
 
     @SuppressWarnings("unchecked")
     protected Map<Integer, CartItem> getOrCreateCart(HttpSession session) {
-        Map<Integer, CartItem> cart = (Map<Integer, CartItem>) session.getAttribute("cart");
-        if (cart == null) {
-            cart = new LinkedHashMap<Integer, CartItem>();
-            session.setAttribute("cart", cart);
+        synchronized (session) {
+            Map<Integer, CartItem> cart = (Map<Integer, CartItem>) session.getAttribute("cart");
+            if (cart == null) {
+                cart = new LinkedHashMap<Integer, CartItem>();
+                session.setAttribute("cart", cart);
+            }
+            return cart;
         }
-        return cart;
     }
 
     @SuppressWarnings("unchecked")
@@ -51,7 +53,20 @@ public abstract class BaseServlet extends HttpServlet {
             return;
         }
         Map<Integer, CartItem> cart = (Map<Integer, CartItem>) session.getAttribute("cart");
-        session.setAttribute("cartCount", Integer.valueOf(cartBO.getTotalQuantity(cart)));
+        if (cart == null) {
+            return;
+        }
+        synchronized (cart) {
+            session.setAttribute("cartCount", Integer.valueOf(cartBO.getTotalQuantity(cart)));
+        }
+    }
+
+    protected void loadCartContents(HttpServletRequest request, Map<Integer, CartItem> cart) {
+        synchronized (cart) {
+            request.setAttribute("cartItems", cartBO.toList(cart));
+            request.setAttribute("cartTotal", Long.valueOf(cartBO.getTotalAmount(cart)));
+            request.setAttribute("cartQuantity", Integer.valueOf(cartBO.getTotalQuantity(cart)));
+        }
     }
 
     protected void setFlashSuccess(HttpServletRequest request, String message) {

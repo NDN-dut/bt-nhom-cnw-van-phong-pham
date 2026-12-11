@@ -45,7 +45,7 @@ public class ProductBO {
         return productDAO.countSearch(categoryId, keyword, null, null, false);
     }
 
-    public void save(Product product) throws SQLException {
+    public void save(Product product, int actorId) throws SQLException {
         String name = ValidationUtil.trim(product.getName());
         String sku = ValidationUtil.trim(product.getSku()).toUpperCase();
         String brand = ValidationUtil.trim(product.getBrand());
@@ -64,7 +64,7 @@ public class ProductBO {
         if (product.getPrice() <= 0) {
             throw new IllegalArgumentException("Giá bán phải lớn hơn 0.");
         }
-        if (product.getStock() < 0) {
+        if (product.getId() <= 0 && product.getStock() < 0) {
             throw new IllegalArgumentException("Số lượng tồn kho không được âm.");
         }
 
@@ -84,7 +84,7 @@ public class ProductBO {
         if (product.getId() > 0) {
             productDAO.update(product);
         } else {
-            productDAO.insert(product);
+            productDAO.insert(product, actorId);
         }
     }
 

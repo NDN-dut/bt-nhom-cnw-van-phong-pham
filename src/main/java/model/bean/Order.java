@@ -19,6 +19,7 @@ public class Order implements Serializable {
     private String note;
     private long totalAmount;
     private String status; // PENDING | COMPLETED | CANCELLED
+    private String cancellationReason;
     private Timestamp createdAt;
     private Timestamp updatedAt;
     private List<OrderItem> items = new ArrayList<OrderItem>();
@@ -141,6 +142,14 @@ public class Order implements Serializable {
             return "badge-danger";
         }
         return "badge-neutral";
+    }
+
+    public String getCancellationReason() {
+        return cancellationReason;
+    }
+
+    public void setCancellationReason(String cancellationReason) {
+        this.cancellationReason = cancellationReason;
     }
 
     public Timestamp getCreatedAt() {

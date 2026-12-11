@@ -9,25 +9,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><c:out value="${empty pageTitle ? 'Quản trị' : pageTitle}"/> — Quản trị Văn Phòng Phẩm</title>
-    <link rel="stylesheet" href="${ctx}/assets/css/style.css">
+    <link rel="icon" type="image/svg+xml" href="${ctx}/assets/images/snn_ecommerce_logo.svg">
+    <link rel="stylesheet" href="${ctx}/assets/css/style.css?v=${initParam.assetVersion}">
 </head>
 <body>
 <div class="admin-shell">
     <aside class="admin-sidebar">
-        <a href="${ctx}/admin/dashboard" class="admin-brand">
-            <span class="brand-mark" style="background:#c86d3b;font-size:15px;">VP</span>
-            <div>
-                <div style="font-weight:700;font-size:17px;">Quản trị VPP</div>
-                <div style="font-size:11.5px;color:#a7cbc3;">Hệ thống quản trị cửa hàng</div>
-            </div>
+        <a href="${ctx}/admin/dashboard" class="admin-brand" aria-label="Quản trị cửa hàng SNN Ecommerce">
+            <img class="admin-brand-logo" src="${ctx}/assets/images/snn_ecommerce_logo.svg"
+                 width="165" height="48" alt="SNN Ecommerce">
+            <span class="admin-brand-title">Quản trị cửa hàng</span>
         </a>
 
-        <nav class="admin-nav">
-            <a href="${ctx}/admin/dashboard" class="${adminMenu eq 'dashboard' ? 'active' : ''}">Tổng quan (Dashboard)</a>
-            <a href="${ctx}/admin/categories" class="${adminMenu eq 'categories' ? 'active' : ''}">Quản lý danh mục</a>
-            <a href="${ctx}/admin/products" class="${adminMenu eq 'products' ? 'active' : ''}">Quản lý sản phẩm</a>
-            <a href="${ctx}/admin/orders" class="${adminMenu eq 'orders' ? 'active' : ''}">Quản lý đơn hàng</a>
-            <a href="${ctx}/admin/users" class="${adminMenu eq 'users' ? 'active' : ''}">Quản lý tài khoản</a>
+        <nav class="admin-nav" aria-label="Điều hướng quản trị">
+            <a href="${ctx}/admin/dashboard" class="${adminMenu eq 'dashboard' ? 'active' : ''}">Tổng quan</a>
+            <a href="${ctx}/admin/categories" class="${adminMenu eq 'categories' ? 'active' : ''}">Danh mục</a>
+            <a href="${ctx}/admin/products" class="${adminMenu eq 'products' ? 'active' : ''}">Sản phẩm</a>
+            <a href="${ctx}/admin/inventory" class="${adminMenu eq 'inventory' ? 'active' : ''}">Kho hàng</a>
+            <a href="${ctx}/admin/orders" class="${adminMenu eq 'orders' ? 'active' : ''}">Đơn hàng</a>
+            <a href="${ctx}/admin/reports" class="${adminMenu eq 'reports' ? 'active' : ''}">Báo cáo</a>
+            <a href="${ctx}/admin/users" class="${adminMenu eq 'users' ? 'active' : ''}">Tài khoản</a>
         </nav>
 
         <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:14px;display:flex;flex-direction:column;gap:8px;">

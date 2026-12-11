@@ -15,6 +15,7 @@ import java.util.Map;
 @WebServlet("/cart")
 public class CartServlet extends BaseServlet {
     private static final long serialVersionUID = 1L;
+    private static final String DRAWER_VIEW = "/WEB-INF/views/common/cart-drawer-content.jsp";
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -22,10 +23,14 @@ public class CartServlet extends BaseServlet {
         try {
             HttpSession session = request.getSession(true);
             Map<Integer, CartItem> cart = getOrCreateCart(session);
-            loadStorefrontNav(request);
+            loadCartContents(request, cart);
+            response.setHeader("Cache-Control", "no-store");
+            if (isDrawerRequest(request)) {
+                forward(request, response, DRAWER_VIEW);
+                return;
+            }
 
-            request.setAttribute("cartItems", cartBO.toList(cart));
-            request.setAttribute("cartTotal", Long.valueOf(cartBO.getTotalAmount(cart)));
+            loadStorefrontNav(request);
             request.setAttribute("pageTitle", "Giỏ hàng");
             forward(request, response, "/WEB-INF/views/customer/cart.jsp");
         } catch (SQLException e) {
@@ -41,46 +46,83 @@ public class CartServlet extends BaseServlet {
         String action = ValidationUtil.trim(request.getParameter("action"));
         int productId = ValidationUtil.parseInt(request.getParameter("productId"), 0);
         int quantity = ValidationUtil.parseInt(request.getParameter("quantity"), 1);
+        boolean drawer = isDrawerRequest(request);
+        String success = null;
+        String error = null;
 
-        try {
-            if ("add".equals(action)) {
-                cartBO.addToCart(cart, productId, quantity);
-                setFlashSuccess(request, "Đã thêm sản phẩm vào giỏ hàng.");
-            } else if ("update".equals(action)) {
-                cartBO.updateQuantity(cart, productId, quantity);
-                setFlashSuccess(request, "Đã cập nhật số lượng trong giỏ hàng.");
-            } else if ("remove".equals(action)) {
-                cartBO.removeItem(cart, productId);
-                setFlashSuccess(request, "Đã xóa sản phẩm khỏi giỏ hàng.");
-            } else if ("clear".equals(action)) {
-                cart.clear();
-                setFlashSuccess(request, "Đã làm trống giỏ hàng.");
+        synchronized (cart) {
+            try {
+                switch (action) {
+                    case "add":
+                    case "buyNow":
+                        cartBO.addToCart(cart, productId, quantity);
+                        if ("add".equals(action)) {
+                            success = "Đã thêm sản phẩm vào giỏ hàng.";
+                        }
+                        break;
+                    case "update":
+                        cartBO.updateQuantity(cart, productId, quantity);
+                        success = "Đã cập nhật số lượng trong giỏ hàng.";
+                        break;
+                    case "increase":
+                    case "decrease":
+                        CartItem item = cart.get(Integer.valueOf(productId));
+                        if (item != null) {
+                            long nextQuantity = item.getQuantity() + ("increase".equals(action) ? 1L : -1L);
+                            cartBO.updateQuantity(cart, productId, Math.max(1L, nextQuantity));
+                            success = "Đã cập nhật số lượng trong giỏ hàng.";
+                        }
+                        break;
+                    case "remove":
+                        cartBO.removeItem(cart, productId);
+                        success = "Đã xóa sản phẩm khỏi giỏ hàng.";
+                        break;
+                    case "clear":
+                        cart.clear();
+                        success = "Đã làm trống giỏ hàng.";
+                        break;
+                    default:
+                        break;
+                }
+            } catch (IllegalArgumentException e) {
+                error = e.getMessage();
+            } catch (SQLException e) {
+                throw new ServletException("Lỗi thao tác giỏ hàng", e);
             }
-        } catch (IllegalArgumentException e) {
-            setFlashError(request, e.getMessage());
-        } catch (SQLException e) {
-            throw new ServletException("Lỗi thao tác giỏ hàng", e);
+            syncCartCount(session);
+            if (drawer) {
+                loadCartContents(request, cart);
+            }
         }
 
-        syncCartCount(session);
+        if (drawer) {
+            response.setHeader("Cache-Control", "no-store");
+            if (error != null) {
+                response.setStatus(HttpServletResponse.SC_CONFLICT);
+            }
+            request.setAttribute("cartError", error);
+            request.setAttribute("cartSuccess", success);
+            forward(request, response, DRAWER_VIEW);
+            return;
+        }
+
+        if (error != null) {
+            setFlashError(request, error);
+        } else if (success != null) {
+            setFlashSuccess(request, success);
+        }
 
         String returnTo = ValidationUtil.trim(request.getParameter("returnTo"));
         if ("add".equals(action) && !returnTo.isEmpty() && returnTo.startsWith(request.getContextPath() + "/")) {
             response.sendRedirect(returnTo);
         } else if ("buyNow".equals(action)) {
-            try {
-                cartBO.addToCart(cart, productId, quantity);
-                syncCartCount(session);
-                response.sendRedirect(request.getContextPath() + "/checkout");
-                return;
-            } catch (IllegalArgumentException e) {
-                setFlashError(request, e.getMessage());
-            } catch (SQLException e) {
-                throw new ServletException("Lỗi mua ngay", e);
-            }
-            response.sendRedirect(request.getContextPath() + "/product?id=" + productId);
+            response.sendRedirect(request.getContextPath() + (error == null ? "/checkout" : "/product?id=" + productId));
         } else {
             response.sendRedirect(request.getContextPath() + "/cart");
         }
+    }
+
+    private boolean isDrawerRequest(HttpServletRequest request) {
+        return "drawer".equals(request.getParameter("view"));
     }
 }

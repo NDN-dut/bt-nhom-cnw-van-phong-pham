@@ -2,6 +2,6 @@
         </main>
     </div>
 </div>
-<script src="${pageContext.request.contextPath}/assets/js/app.js"></script>
+<script src="${pageContext.request.contextPath}/assets/js/app.js?v=${initParam.assetVersion}"></script>
 </body>
 </html>

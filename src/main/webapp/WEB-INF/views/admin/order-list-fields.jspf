@@ -1,0 +1,5 @@
+<input type="hidden" name="listStatus" value="<c:out value='${statusFilter}'/>">
+<input type="hidden" name="q" value="<c:out value='${keyword}'/>">
+<input type="hidden" name="from" value="<c:out value='${fromDate}'/>">
+<input type="hidden" name="to" value="<c:out value='${toDate}'/>">
+<input type="hidden" name="page" value="${currentPage}">

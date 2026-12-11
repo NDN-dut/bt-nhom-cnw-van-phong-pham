@@ -25,15 +25,15 @@ public class CartBO {
         }
 
         CartItem existing = cart.get(Integer.valueOf(productId));
-        int newQty = (existing == null ? 0 : existing.getQuantity()) + quantity;
+        long newQty = (existing == null ? 0L : existing.getQuantity()) + quantity;
         if (newQty > product.getStock()) {
             throw new IllegalArgumentException(
                     "Số lượng vượt quá tồn kho hiện tại (chỉ còn " + product.getStock() + " " + product.getUnit() + ").");
         }
-        cart.put(Integer.valueOf(productId), new CartItem(product, newQty));
+        cart.put(Integer.valueOf(productId), new CartItem(product, (int) newQty));
     }
 
-    public void updateQuantity(Map<Integer, CartItem> cart, int productId, int quantity) throws SQLException {
+    public void updateQuantity(Map<Integer, CartItem> cart, int productId, long quantity) throws SQLException {
         Integer key = Integer.valueOf(productId);
         if (!cart.containsKey(key)) {
             return;
@@ -51,7 +51,7 @@ public class CartBO {
             throw new IllegalArgumentException(
                     "Sản phẩm \"" + product.getName() + "\" chỉ còn " + product.getStock() + " trong kho.");
         }
-        cart.put(key, new CartItem(product, quantity));
+        cart.put(key, new CartItem(product, (int) quantity));
     }
 
     public void removeItem(Map<Integer, CartItem> cart, int productId) {

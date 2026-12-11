@@ -108,12 +108,24 @@ public class ProductDAO {
 
     public List<Product> search(Integer categoryId, String keyword, Long minPrice, Long maxPrice,
                                 String sort, boolean activeOnly, int page, int pageSize) throws SQLException {
+        return search(categoryId, keyword, minPrice, maxPrice, sort, activeOnly, null, page, pageSize);
+    }
+
+    public List<Product> searchInventory(String keyword, String stockFilter, int page, int pageSize)
+            throws SQLException {
+        return search(null, keyword, null, null, "stock_asc", false, stockFilter, page, pageSize);
+    }
+
+    private List<Product> search(Integer categoryId, String keyword, Long minPrice, Long maxPrice,
+                                 String sort, boolean activeOnly, String stockFilter, int page, int pageSize)
+            throws SQLException {
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT p.*, c.name AS category_name ")
            .append("FROM products p JOIN categories c ON p.category_id = c.id WHERE 1=1 ");
         List<Object> params = new ArrayList<Object>();
         appendSearchConditions(sql, params, categoryId, keyword, minPrice, maxPrice, activeOnly);
 
+        appendStockFilter(sql, params, stockFilter);
         sql.append(" ORDER BY ").append(resolveOrderBy(sort));
         sql.append(" LIMIT ? OFFSET ?");
         int safePage = Math.max(1, page);
@@ -136,10 +148,20 @@ public class ProductDAO {
 
     public int countSearch(Integer categoryId, String keyword, Long minPrice, Long maxPrice,
                            boolean activeOnly) throws SQLException {
+        return countSearch(categoryId, keyword, minPrice, maxPrice, activeOnly, null);
+    }
+
+    public int countInventory(String keyword, String stockFilter) throws SQLException {
+        return countSearch(null, keyword, null, null, false, stockFilter);
+    }
+
+    private int countSearch(Integer categoryId, String keyword, Long minPrice, Long maxPrice,
+                            boolean activeOnly, String stockFilter) throws SQLException {
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT COUNT(*) FROM products p WHERE 1=1 ");
         List<Object> params = new ArrayList<Object>();
         appendSearchConditions(sql, params, categoryId, keyword, minPrice, maxPrice, activeOnly);
+        appendStockFilter(sql, params, stockFilter);
 
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql.toString())) {
@@ -177,6 +199,15 @@ public class ProductDAO {
         if (maxPrice != null) {
             sql.append(" AND p.price <= ?");
             params.add(maxPrice);
+        }
+    }
+
+    private void appendStockFilter(StringBuilder sql, List<Object> params, String stockFilter) {
+        if ("empty".equals(stockFilter)) {
+            sql.append(" AND p.stock = 0");
+        } else if ("low".equals(stockFilter)) {
+            sql.append(" AND p.stock BETWEEN 1 AND ?");
+            params.add(InventoryDAO.LOW_STOCK_THRESHOLD);
         }
     }
 
@@ -223,39 +254,48 @@ public class ProductDAO {
         }
     }
 
-    public int insert(Product product) throws SQLException {
+    public int insert(Product product, int actorId) throws SQLException {
         String sql = "INSERT INTO products (category_id, sku, name, brand, unit, price, stock, image_url, "
                 + "short_description, description, featured, active) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            ps.setInt(1, product.getCategoryId());
-            ps.setString(2, product.getSku());
-            ps.setString(3, product.getName());
-            ps.setString(4, product.getBrand() == null ? "" : product.getBrand());
-            ps.setString(5, product.getUnit() == null || product.getUnit().isEmpty() ? "Cái" : product.getUnit());
-            ps.setLong(6, product.getPrice());
-            ps.setInt(7, product.getStock());
-            ps.setString(8, product.getImageUrl());
-            ps.setString(9, product.getShortDescription() == null ? "" : product.getShortDescription());
-            ps.setString(10, product.getDescription() == null ? "" : product.getDescription());
-            ps.setBoolean(11, product.isFeatured());
-            ps.setBoolean(12, product.isActive());
-            ps.executeUpdate();
-            try (ResultSet keys = ps.getGeneratedKeys()) {
-                if (keys.next()) {
+        try (Connection conn = DBConnection.getConnection()) {
+            conn.setAutoCommit(false);
+            try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                ps.setInt(1, product.getCategoryId());
+                ps.setString(2, product.getSku());
+                ps.setString(3, product.getName());
+                ps.setString(4, product.getBrand() == null ? "" : product.getBrand());
+                ps.setString(5, product.getUnit() == null || product.getUnit().isEmpty() ? "Cái" : product.getUnit());
+                ps.setLong(6, product.getPrice());
+                ps.setInt(7, product.getStock());
+                ps.setString(8, product.getImageUrl());
+                ps.setString(9, product.getShortDescription() == null ? "" : product.getShortDescription());
+                ps.setString(10, product.getDescription() == null ? "" : product.getDescription());
+                ps.setBoolean(11, product.isFeatured());
+                ps.setBoolean(12, product.isActive());
+                ps.executeUpdate();
+                try (ResultSet keys = ps.getGeneratedKeys()) {
+                    if (!keys.next()) {
+                        throw new SQLException("Could not read new product id.");
+                    }
                     int id = keys.getInt(1);
+                    if (product.getStock() > 0) {
+                        InventoryDAO.recordMovement(conn, id, actorId, 0, product.getStock(), "Tồn đầu khi tạo sản phẩm", null);
+                    }
+                    conn.commit();
                     product.setId(id);
                     return id;
                 }
+            } catch (SQLException | RuntimeException e) {
+                conn.rollback();
+                throw e;
             }
         }
-        return 0;
     }
 
     public boolean update(Product product) throws SQLException {
         String sql = "UPDATE products SET category_id = ?, sku = ?, name = ?, brand = ?, unit = ?, "
-                + "price = ?, stock = ?, image_url = ?, short_description = ?, description = ?, "
+                + "price = ?, image_url = ?, short_description = ?, description = ?, "
                 + "featured = ?, active = ? WHERE id = ?";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -265,13 +305,12 @@ public class ProductDAO {
             ps.setString(4, product.getBrand() == null ? "" : product.getBrand());
             ps.setString(5, product.getUnit() == null || product.getUnit().isEmpty() ? "Cái" : product.getUnit());
             ps.setLong(6, product.getPrice());
-            ps.setInt(7, product.getStock());
-            ps.setString(8, product.getImageUrl());
-            ps.setString(9, product.getShortDescription() == null ? "" : product.getShortDescription());
-            ps.setString(10, product.getDescription() == null ? "" : product.getDescription());
-            ps.setBoolean(11, product.isFeatured());
-            ps.setBoolean(12, product.isActive());
-            ps.setInt(13, product.getId());
+            ps.setString(7, product.getImageUrl());
+            ps.setString(8, product.getShortDescription() == null ? "" : product.getShortDescription());
+            ps.setString(9, product.getDescription() == null ? "" : product.getDescription());
+            ps.setBoolean(10, product.isFeatured());
+            ps.setBoolean(11, product.isActive());
+            ps.setInt(12, product.getId());
             return ps.executeUpdate() > 0;
         }
     }

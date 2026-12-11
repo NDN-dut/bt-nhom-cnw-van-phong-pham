@@ -1,6 +1,7 @@
 package controller.admin;
 
 import controller.BaseServlet;
+import model.bo.InventoryBO;
 import model.bo.OrderBO;
 import model.bo.ProductBO;
 
@@ -23,7 +24,8 @@ public class AdminDashboardServlet extends BaseServlet {
         try {
             request.setAttribute("stats", orderBO.getDashboardStats());
             request.setAttribute("recentOrders", orderBO.getRecentOrders(6));
-            request.setAttribute("lowStockProducts", productBO.getLowStock(10, 6));
+            request.setAttribute("lowStockProducts", productBO.getLowStock(InventoryBO.LOW_STOCK_THRESHOLD, 6));
+            request.setAttribute("lowStockThreshold", InventoryBO.LOW_STOCK_THRESHOLD);
             request.setAttribute("adminMenu", "dashboard");
             request.setAttribute("pageTitle", "Tổng quan quản trị");
             forward(request, response, "/WEB-INF/views/admin/dashboard.jsp");

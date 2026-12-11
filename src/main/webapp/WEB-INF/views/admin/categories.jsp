@@ -13,6 +13,7 @@
                 <thead>
                 <tr>
                     <th>Thứ tự</th>
+                    <th>Ảnh</th>
                     <th>Tên danh mục</th>
                     <th>Slug</th>
                     <th class="text-right">Số SP</th>
@@ -23,6 +24,12 @@
                 <c:forEach var="c" items="${categories}">
                     <tr>
                         <td>${c.displayOrder}</td>
+                        <td>
+                            <c:if test="${not empty c.imagePath}">
+                                <img class="category-list-image" src="${ctx}/<c:out value='${c.imagePath}'/>"
+                                     alt="" width="42" height="42" loading="lazy">
+                            </c:if>
+                        </td>
                         <td>
                             <strong><c:out value="${c.name}"/></strong>
                             <c:if test="${not empty c.description}">
@@ -35,6 +42,7 @@
                             <a href="${ctx}/admin/categories?editId=${c.id}" class="btn btn-outline btn-sm">Sửa</a>
                             <form action="${ctx}/admin/categories" method="post" style="display:inline;"
                                   data-confirm="Bạn chắc chắn muốn xóa danh mục này?">
+                                <input type="hidden" name="csrfToken" value="${adminCsrfToken}">
                                 <input type="hidden" name="action" value="delete">
                                 <input type="hidden" name="id" value="${c.id}">
                                 <button type="submit" class="btn btn-sm" style="color:var(--danger-text);background:transparent;">Xóa</button>
@@ -55,7 +63,8 @@
             </c:choose>
         </h2>
 
-        <form action="${ctx}/admin/categories" method="post">
+        <form action="${ctx}/admin/categories" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="csrfToken" value="${adminCsrfToken}">
             <input type="hidden" name="action" value="save">
             <input type="hidden" name="id" value="${empty editCategory ? 0 : editCategory.id}">
 
@@ -81,6 +90,29 @@
                 <label class="form-label" for="catDesc">Mô tả ngắn</label>
                 <textarea id="catDesc" name="description" rows="3" class="form-control"
                           placeholder="Mô tả ngắn gọn về nhóm sản phẩm"><c:out value="${editCategory.description}"/></textarea>
+            </div>
+
+            <div class="form-group" data-category-image>
+                <label class="form-label" for="categoryImage">Ảnh danh mục</label>
+                <c:set var="categoryPlaceholder" value="${ctx}/assets/images/products/default-stationery.svg"/>
+                <c:set var="categoryPreview" value="${categoryPlaceholder}"/>
+                <c:if test="${not empty editCategory.imagePath}">
+                    <c:set var="categoryPreview" value="${ctx}/${editCategory.imagePath}"/>
+                </c:if>
+                <div class="category-image-picker">
+                    <img class="category-image-preview" src="<c:out value='${categoryPreview}'/>"
+                         data-placeholder="${categoryPlaceholder}" alt="Xem trước ảnh danh mục" width="80" height="80">
+                    <div class="category-image-fields">
+                        <input type="file" id="categoryImage" name="categoryImage" class="form-control"
+                               accept="image/jpeg,image/png,.jpg,.jpeg,.png" aria-describedby="categoryImageHelp">
+                        <p id="categoryImageHelp" class="form-hint">JPG hoặc PNG, tối đa 5 MB. Ưu tiên ảnh nền trắng.</p>
+                        <c:if test="${not empty editCategory.imagePath}">
+                            <label class="category-image-remove">
+                                <input type="checkbox" name="removeImage" value="1"> Gỡ ảnh hiện tại
+                            </label>
+                        </c:if>
+                    </div>
+                </div>
             </div>
 
             <div style="display:flex;gap:10px;">

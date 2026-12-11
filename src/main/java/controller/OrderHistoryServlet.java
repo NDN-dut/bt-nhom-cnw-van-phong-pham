@@ -68,7 +68,7 @@ public class OrderHistoryServlet extends BaseServlet {
             try {
                 orderBO.cancelByCustomer(orderId, currentUser.getId());
                 setFlashSuccess(request, "Đã hủy đơn hàng và hoàn lại số lượng tồn kho.");
-            } catch (IllegalStateException e) {
+            } catch (IllegalArgumentException | IllegalStateException e) {
                 setFlashError(request, e.getMessage());
             } catch (SQLException e) {
                 throw new ServletException("Lỗi hủy đơn hàng", e);

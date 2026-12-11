@@ -9,20 +9,20 @@
         <div class="kpi-value" style="color:var(--brand-primary);">
             <fmt:formatNumber value="${stats.totalRevenue}" type="number" groupingUsed="true"/> đ
         </div>
-        <div class="kpi-sub">Tính trên các đơn trạng thái Hoàn thành</div>
+        <div class="kpi-sub"><a href="${ctx}/admin/reports">Xem báo cáo bán hàng</a></div>
     </div>
     <div class="kpi-card">
         <div class="kpi-label">Tổng đơn hàng</div>
         <div class="kpi-value">${stats.totalOrders}</div>
         <div class="kpi-sub">
-            <strong style="color:var(--warning-text);">${stats.pendingOrders} đơn</strong> đang chờ xác nhận
+            <a class="admin-kpi-link" href="${ctx}/admin/orders?status=PENDING">${stats.pendingOrders} đơn chờ xác nhận</a>
         </div>
     </div>
     <div class="kpi-card">
         <div class="kpi-label">Sản phẩm trong hệ thống</div>
         <div class="kpi-value">${stats.totalProducts}</div>
         <div class="kpi-sub">
-            <strong style="color:var(--danger-text);">${stats.lowStockProducts} SP</strong> sắp hết hàng (&le; 10)
+            <strong style="color:var(--danger-text);">${stats.lowStockProducts} SP</strong> có tồn kho thấp (&le; ${lowStockThreshold})
         </div>
     </div>
     <div class="kpi-card">
@@ -75,7 +75,7 @@
     <div class="panel-card" style="padding:0;">
         <div style="padding:16px 20px;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;">
             <h2 style="margin:0;font-size:17px;">Cảnh báo tồn kho thấp</h2>
-            <a href="${ctx}/admin/products?sort=stock_asc" class="btn btn-outline btn-sm">Kho hàng</a>
+            <a href="${ctx}/admin/inventory" class="btn btn-outline btn-sm">Kho hàng</a>
         </div>
         <div class="table-wrap">
             <table class="data-table">
@@ -97,7 +97,7 @@
                             <span class="badge ${p.stock le 0 ? 'badge-danger' : 'badge-warning'}">${p.stock} <c:out value="${p.unit}"/></span>
                         </td>
                         <td class="text-right">
-                            <a href="${ctx}/admin/products?action=edit&amp;id=${p.id}" class="btn btn-outline btn-sm">Nhập kho</a>
+                            <a href="${ctx}/admin/inventory?id=${p.id}" class="btn btn-outline btn-sm">Nhập kho</a>
                         </td>
                     </tr>
                 </c:forEach>

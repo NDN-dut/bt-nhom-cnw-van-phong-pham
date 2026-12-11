@@ -18,6 +18,7 @@ public class CategoryDAO {
         c.setName(rs.getString("name"));
         c.setSlug(rs.getString("slug"));
         c.setDescription(rs.getString("description"));
+        c.setImagePath(rs.getString("image_path"));
         c.setDisplayOrder(rs.getInt("display_order"));
         c.setCreatedAt(rs.getTimestamp("created_at"));
         if (includeCount) {
@@ -78,13 +79,14 @@ public class CategoryDAO {
     }
 
     public int insert(Category category) throws SQLException {
-        String sql = "INSERT INTO categories (name, slug, description, display_order) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO categories (name, slug, description, display_order, image_path) VALUES (?, ?, ?, ?, ?)";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, category.getName());
             ps.setString(2, category.getSlug());
             ps.setString(3, category.getDescription() == null ? "" : category.getDescription());
             ps.setInt(4, category.getDisplayOrder());
+            ps.setString(5, category.getImagePath());
             ps.executeUpdate();
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {
@@ -97,15 +99,18 @@ public class CategoryDAO {
         return 0;
     }
 
-    public boolean update(Category category) throws SQLException {
-        String sql = "UPDATE categories SET name = ?, slug = ?, description = ?, display_order = ? WHERE id = ?";
+    public boolean update(Category category, boolean changeImage) throws SQLException {
+        String sql = "UPDATE categories SET name = ?, slug = ?, description = ?, display_order = ?, "
+                + "image_path = CASE WHEN ? THEN ? ELSE image_path END WHERE id = ?";
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, category.getName());
             ps.setString(2, category.getSlug());
             ps.setString(3, category.getDescription() == null ? "" : category.getDescription());
             ps.setInt(4, category.getDisplayOrder());
-            ps.setInt(5, category.getId());
+            ps.setBoolean(5, changeImage);
+            ps.setString(6, category.getImagePath());
+            ps.setInt(7, category.getId());
             return ps.executeUpdate() > 0;
         }
     }

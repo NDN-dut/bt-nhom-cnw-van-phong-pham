@@ -98,7 +98,7 @@
                 <h2 style="margin:0 0 14px;font-size:18px;">Tóm tắt đơn hàng</h2>
                 <div class="summary-row">
                     <span>Tổng số lượng</span>
-                    <strong>${sessionScope.cartCount} sản phẩm</strong>
+                    <strong>${cartQuantity} sản phẩm</strong>
                 </div>
                 <div class="summary-row">
                     <span>Tạm tính</span>
